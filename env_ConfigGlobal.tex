@@ -13,6 +13,7 @@
   
   % NB: Each family only supports certain sizes; lookup which ones are available.
   \setupbodyfont[main,rm,12pt]
+  \usecolors[solarized]
   
   %%%%% TABLES %%%%%
   \definecharacter NUT \utfchar{0x2002}
@@ -40,6 +41,7 @@
   \defineoverlay[OL:thickTop][\useMPgraphic{MP:thickTop}]
   \defineoverlay[OL:upperCorner][\useMPgraphic{MP:upperCorner}]
   
+  \startsetups[DefaultTable]
   \setupTABLE[
     direction=reverse,
     rulethickness=0.25pt,
@@ -51,7 +53,7 @@
   \setupTABLE[column][first][background={OL:thickRight}]
   \setupTABLE[1][1][background={OL:upperCorner}]
   \setuplegend[before=\startlocalfootnotes, after=\stoplocalfootnotes]
-  % \setupcaption[table][location=top, align=flushleft, width=max, minwidth=\textwidth]
+  \stopsetups
   
   % Use symbol-based numbering
   \setupnotation[footnote][numberconversion=set 2]
@@ -101,6 +103,13 @@
   \define[2]\Gloss{
     \startframedtext\JPN{#1}\crlf
       \quote{#2}
+    \stopframedtext
+  }
+  
+  % A side comment by Dolly-sensei; more relevant to the main text than a footnote.
+    \define[1]\Aside{
+    \startframedtext[frame=off]
+    {\sl #1\/}
     \stopframedtext
   }
 
