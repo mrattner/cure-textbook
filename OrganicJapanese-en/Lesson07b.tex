@@ -1,34 +1,9 @@
 \environment env_ConfigGlobal
 \environment env_Config
-
-% 1st parameter: which column to highlight; 2nd parameter: highlight color.
-\define[2]\StemsTable{
-  \setupTABLE[
-    direction=reverse,
-    frame=off,
-    roffset=0.5em,
-    loffset=0.5em]
-  \setupTABLE[row][each][bottomframe=on, framecolor=base1]
-  \setupTABLE[column][#1][
-    bottomframe=off,
-    rightframe=on,
-    leftframe=on,
-    framecolor=#2,
-    rulethickness=4pt,
-    toffset=-4pt]
-  \setupTABLE[column][first][
-    align={flushright,lohi},
-    alignmentcharacter={text->\rightarrow{}},
-    aligncharacter=yes
-  ]
-  \setupTABLE[row][first][rightframe=off,leftframe=off]
-  \setupTABLE[#1][first][color={#2}]
-  \setupTABLE[#1][2][topframe=on]
-  \setupTABLE[#1][last][bottomframe=on]
-}
+\environment env_VerbStemCharts
 
 \startcomponent Lesson07b
-\startchapter[title={Verb stems}]
+\startchapter[title={Verb Stems}, reference={ch:lesson7b}]
 
 Now we are going to talk about Japanese \Cap{conjugation}.\ \quotation{Which particular conjugation,} you may ask? Well, all of them. Except for the -た and -て form, which we discussed in \in{chapter}[ch:lesson5]. Why are we dealing with them all at once? Because we can. Because Japanese conjugation all works the same way. It's very simple, very logical and very consistent, and very, very easy to understand. However, when we look in a textbook, we get the impression of lots of different rules and forms that you have to learn for each particular conjugation. Why is that? Why do the textbooks make it seem so complicated when it's actually so very simple?
 
@@ -89,44 +64,13 @@ Now, as you can see, there are four other possible endings that the verbs could 
 
 \stopsection
 
-\startsection[title={The い-stem}]
+\startsection[title={The い-stem}, reference={sec:7b-i-stem}]
 
 So, here is the い-stem. With the い-sticky stem, we change the う-row kana to the corresponding い-row kana. So \JPN{買う} becomes \JPN{買い-}, \JPN{聞く} becomes \JPN{聞き-}, \JPN{話す} becomes \JPN{話し-}, and so forth.
 
-\start
-  \StemsTable{3}{green}
-  \placetable[here]{
-    い-stem: Change the final kana of the verb to the corresponding い-kana.}
-  {\bTABLE
-    \bTR
-      \bTD\eTD  \bTD\eTD  \bTD \blacktriangledown{}\eTD  \bTD \Rightarrow{}\eTD
-    \eTR\bTR
-      \bTD \JPN{買う} kau \rightarrow{} \JPN{買い-} kai- \eTD
-      \bTD あ\eTD  \bTD い\eTD  \bTD う\eTD  \bTD え\eTD  \bTD お\eTD
-    \eTR\bTR
-      \bTD \JPN{聞く} kiku \rightarrow{} \JPN{聞き-} kiki- \eTD
-      \bTD か\eTD  \bTD き\eTD  \bTD く\eTD  \bTD け\eTD  \bTD こ\eTD
-    \eTR\bTR
-      \bTD \JPN{話す} hanasu \rightarrow{} \JPN{話し-} hanashi- \eTD
-      \bTD さ\eTD  \bTD し\eTD  \bTD す\eTD  \bTD せ\eTD  \bTD そ\eTD
-    \eTR\bTR
-      \bTD \JPN{保つ} motsu \rightarrow{} \JPN{保ち-} mochi- \eTD
-      \bTD た\eTD  \bTD ち\eTD  \bTD つ\eTD  \bTD て\eTD  \bTD と\eTD
-    \eTR\bTR
-      \bTD \JPN{死ぬ} shinu \rightarrow{} \JPN{死に-} shini- \eTD
-      \bTD な\eTD  \bTD に\eTD  \bTD ぬ\eTD  \bTD ね\eTD  \bTD の\eTD
-    \eTR\bTR
-      \bTD \JPN{飛ぶ} tobu \rightarrow{} \JPN{飛び-} tobi- \eTD
-      \bTD ば\eTD  \bTD び\eTD  \bTD ぶ\eTD  \bTD べ\eTD  \bTD ぼ\eTD
-    \eTR\bTR
-      \bTD \JPN{飲む} nomu \rightarrow{} \JPN{飲み-} nomi- \eTD
-      \bTD ま\eTD  \bTD み\eTD  \bTD む\eTD  \bTD め\eTD  \bTD も\eTD
-    \eTR\bTR
-      \bTD \JPN{取る} toru \rightarrow{} \JPN{取り-} tori- \eTD
-      \bTD ら\eTD  \bTD り\eTD \bTD る\eTD \bTD れ\eTD  \bTD ろ\eTD
-    \eTR
-   \eTABLE}
- \stop
+\placetable[here]{
+    い-stem: Change the final kana of the verb to the corresponding い-kana.
+}{\TableIStem}
 
 What do we do with the い-row sticky stem? Well, the thing that you have all seen, I'm sure, is we can attach the helper verb \JPN{ます} to the い-row sticky stem. \JPN{ます} is not a conjugation; it is a verb. It is a helper verb, and it attaches to the い-row sticky stem. It does not change the meaning of the verb, but it makes it formal. So:
 
@@ -169,44 +113,13 @@ So now we know how to attach all these, except for what are called \quotation{�
 
 \stopsection
 
-\startsection[title={The あ-stem}]
+\startsection[title={The あ-stem}, reference={sec:7b-a-stem}]
 
-So now we come to the あ-row sticky stem---and this has one exception. And you'll say, \quotation{Ah, languages! Full of exceptions!} This is the only exception in the whole system, and it's a very natural one that you can well understand. The う-ending verb does not become \JPN{かあ-}, it becomes \JPN{買{\bf わ}-}; which is a lot easier to say and understand in conversation, isn't it? So \JPN{買う} does not become \JPN{買あない}; it becomes \JPN{買{\bf わ}ない}.\footnote{In the comments under the original video for this lesson, there is an insightful \goto{comment}[url(https://www.youtube.com/watch?v=FhyrskGBKHE&lc=UgzzF0FxyJJZX7z94Yp4AaABAg)] by user Pycage about this exception not actually even being an exception when one regards the history of Japanese phonetics.}
+So now we come to the あ-row sticky stem---and this has one exception. And you'll say, \quotation{Ah, languages! Full of exceptions!} This is the only exception in the whole system, and it's a very natural one that you can well understand. The う-ending verb does not become \JPN{かあ-}, it becomes \JPN{買{\bf わ}-}; which is a lot easier to say and understand in conversation, isn't it? So \JPN{買う} does not become \JPN{買あない}; it becomes \JPN{買{\bf わ}ない}.\footnote{Editor's note: In the comments under the original video for this lesson, there is an insightful \goto{comment}[url(https://www.youtube.com/watch?v=FhyrskGBKHE&lc=UgzzF0FxyJJZX7z94Yp4AaABAg)] by user Pycage about this exception not actually even being an exception when one regards the history of Japanese phonetics.}
 
-\start
-  \StemsTable{2}{green}
-  \placetable[here]{
-    あ-stem: Change the final kana of the verb to the corresponding あ-kana, except う changes to わ.}
-  {\bTABLE
-    \bTR
-      \bTD\eTD  \bTD \blacktriangledown{}\eTD  \bTD \Longrightarrow{}\eTD \bTD\Rightarrow{}\eTD
-    \eTR\bTR
-      \bTD \JPN{買う} kau \rightarrow{} \JPN{買わ-} kawa- \eTD
-      \bTD {\bf わ}\eTD  \bTD い\eTD  \bTD う\eTD  \bTD え\eTD  \bTD お\eTD
-    \eTR\bTR
-      \bTD \JPN{聞く} kiku \rightarrow{} \JPN{聞か-} kika- \eTD
-      \bTD か\eTD  \bTD き\eTD  \bTD く\eTD  \bTD け\eTD  \bTD こ\eTD
-    \eTR\bTR
-      \bTD \JPN{話す} hanasu \rightarrow{} \JPN{話さ-} hanasa- \eTD
-      \bTD さ\eTD  \bTD し\eTD  \bTD す\eTD  \bTD せ\eTD  \bTD そ\eTD
-    \eTR\bTR
-      \bTD \JPN{保つ} motsu \rightarrow{} \JPN{保た-} mota- \eTD
-      \bTD た\eTD  \bTD ち\eTD  \bTD つ\eTD  \bTD て\eTD  \bTD と\eTD
-    \eTR\bTR
-      \bTD \JPN{死ぬ} shinu \rightarrow{} \JPN{死な-} shina- \eTD
-      \bTD な\eTD  \bTD に\eTD  \bTD ぬ\eTD  \bTD ね\eTD  \bTD の\eTD
-    \eTR\bTR
-      \bTD \JPN{飛ぶ} tobu \rightarrow{} \JPN{飛ば-} toba- \eTD
-      \bTD ば\eTD  \bTD び\eTD  \bTD ぶ\eTD  \bTD べ\eTD  \bTD ぼ\eTD
-    \eTR\bTR
-      \bTD \JPN{飲む} nomu \rightarrow{} \JPN{飲ま-} noma- \eTD
-      \bTD ま\eTD  \bTD み\eTD  \bTD む\eTD  \bTD め\eTD  \bTD も\eTD
-    \eTR\bTR
-      \bTD \JPN{取る} toru \rightarrow{} \JPN{取ら-} tora- \eTD
-      \bTD ら\eTD  \bTD り\eTD \bTD る\eTD \bTD れ\eTD  \bTD ろ\eTD
-    \eTR
-   \eTABLE}
- \stop
+\placetable[here]{
+  あ-stem: Change the final kana of the verb to the corresponding あ-kana, except う changes to わ.
+}{\TableAStem}
 
 So what do we use the あ-ending stem for? I've already mentioned it: probably the most common use is to attach the helper adjective \JPN{ない} to the sticky stem of a verb. It attaches to the あ-sticky stem, so:
 
@@ -216,9 +129,9 @@ So what do we use the あ-ending stem for? I've already mentioned it: probably t
 \item \JPN{話す} becomes \JPN{\quotation{話{\bf さ}ない}}, \quote{not speak}, and so forth. Very simple.
 \stopitemize
 
-We also use the あ-sticky stem for the causative and the so-called \quotation{passive} forms of verbs, and these conjugations often give beginners quite a lot of trouble.\ \in{chapter}[ch:lesson13] and \in{chapter}[ch:lesson19] show how simple they really are, how they work, what they mean, and how simple it really is if you understand them the way they actually are; right now we are just going to look at the structure. So, the {\em causative form\/} of a verb, which means \quote{to allow someone to do something} or \quote{make someone do something}, is formed by attaching the helper verb \JPN{せる / させる} to the あ-row sticky stem.
+We also use the あ-sticky stem for the causative and the so-called \quotation{passive} forms of verbs, and these conjugations often give beginners quite a lot of trouble. Chapter \in{}[ch:lesson13] and \in{chapter}[ch:lesson19] show how simple they really are, how they work, what they mean, and how simple it really is if you understand them the way they actually are; right now we are just going to look at the structure. So, the {\em causative form\/} of a verb, which means \quote{to allow someone to do something} or \quote{make someone do something}, is formed by attaching the helper verb \JPN{せる / させる} to the あ-row sticky stem.
 
-Now, I say \JPN{\quotation{せる / させる}}---what does that mean? Well, it means that there are actually two forms of this helper verb. \JPN{せる} attaches to all those sticky stems that we're working with: all the ones that change. And \JPN{させる} attaches to the ichidan (the so-called \quotation{る-verb}) sticky stem. Where there is a slight variation in the helper verb, we always find that the longer version goes onto the ichidan verb, because that verb is generally shorter. The ichidan verb, we take off the whole last syllable. With the godan verbs---the changing sticky stems---we don't take off the last syllable; we change it to a different sound.
+Now, I say \JPN{\quotation{せる・させる}}---what does that mean? Well, it means that there are actually two forms of this helper verb. \JPN{せる} attaches to all those sticky stems that we're working with: all the ones that change. And \JPN{させる} attaches to the ichidan (the so-called \quotation{る-verb}) sticky stem. Where there is a slight variation in the helper verb, we always find that the longer version goes onto the ichidan verb, because that verb is generally shorter. The ichidan verb, we take off the whole last syllable. With the godan verbs---the changing sticky stems---we don't take off the last syllable; we change it to a different sound.
 
 So, \JPN{せる} / \JPN{させる} makes the causative form of a verb:
 
@@ -242,44 +155,13 @@ So as you see, there are really---apart from that one exception---not lots and l
 
 \stopsection
 
-\startsection[title={The え-stem}]
+\startsection[title={The え-stem}, reference={sec:7b-e-stem}]
 
 Now we come to the え-row sticky stem. Just like the others, it's perfectly consistent. You just change the う-row kana into the corresponding え-row kana. So \JPN{買う} becomes \JPN{かえ-}, \JPN{聞く} becomes \JPN{聞け-}, \JPN{話す} becomes \JPN{話せ-}, and so forth.
 
-\start
-  \StemsTable{5}{green}
-  \placetable[here]{
-    え-stem: Change the final kana of the verb to the corresponding え-kana.}
-  {\bTABLE
-    \bTR
-      \bTD\eTD  \bTD\eTD  \bTD\eTD \bTD\Leftarrow{}\eTD \bTD \blacktriangledown{}\eTD
-    \eTR\bTR
-      \bTD \JPN{買う} kau \rightarrow{} \JPN{買え-} kae- \eTD
-      \bTD あ\eTD  \bTD い\eTD  \bTD う\eTD  \bTD え\eTD  \bTD お\eTD
-    \eTR\bTR
-      \bTD \JPN{聞く} kiku \rightarrow{} \JPN{聞け-} kike- \eTD
-      \bTD か\eTD  \bTD き\eTD  \bTD く\eTD  \bTD け\eTD  \bTD こ\eTD
-    \eTR\bTR
-      \bTD \JPN{話す} hanasu \rightarrow{} \JPN{話せ-} hanase- \eTD
-      \bTD さ\eTD  \bTD し\eTD  \bTD す\eTD  \bTD せ\eTD  \bTD そ\eTD
-    \eTR\bTR
-      \bTD \JPN{保つ} motsu \rightarrow{} \JPN{保て-} mote- \eTD
-      \bTD た\eTD  \bTD ち\eTD  \bTD つ\eTD  \bTD て\eTD  \bTD と\eTD
-    \eTR\bTR
-      \bTD \JPN{死ぬ} shinu \rightarrow{} \JPN{死ね-} shine- \eTD
-      \bTD な\eTD  \bTD に\eTD  \bTD ぬ\eTD  \bTD ね\eTD  \bTD の\eTD
-    \eTR\bTR
-      \bTD \JPN{飛ぶ} tobu \rightarrow{} \JPN{飛べ-} tobe- \eTD
-      \bTD ば\eTD  \bTD び\eTD  \bTD ぶ\eTD  \bTD べ\eTD  \bTD ぼ\eTD
-    \eTR\bTR
-      \bTD \JPN{飲む} nomu \rightarrow{} \JPN{飲め-} nome- \eTD
-      \bTD ま\eTD  \bTD み\eTD  \bTD む\eTD  \bTD め\eTD  \bTD も\eTD
-    \eTR\bTR
-      \bTD \JPN{取る} toru \rightarrow{} \JPN{取れ-} tore- \eTD
-      \bTD ら\eTD  \bTD り\eTD \bTD る\eTD \bTD れ\eTD  \bTD ろ\eTD
-    \eTR
-   \eTABLE}
- \stop
+\placetable[here]{
+  え-stem: Change the final kana of the verb to the corresponding え-kana.
+}{\TableEStem}
 
 We use the え-row sticky stem to create the {\em potential form\/} of verbs, which means you \quote{can do} the verb. The helper verb, which is stuck onto the え-row sticky stem, is \JPN{る / られる}. And yes, even though it's simply \JPN{る}, just that one character, it is a helper verb. If you look it up in a Japanese dictionary---not a Japanese-English dictionary, but a real Japanese dictionary---you will find \JPN{る} there as a \JPN{\ruby{助動詞}{じょ|どう|し}}, a helper verb; and it has these two forms, \JPN{る} and \JPN{られる}.\footnote{\JPN{られる} is, you will have noticed, the same as the receptive, \JPN{れる / られる}---so the ichidan form of the receptive and the potential are the same. But because they are used very differently, there are very, very few occasions on which you would confuse the two, so it's not really a problem.}
 
@@ -294,44 +176,13 @@ So, we have:
 
 \stopsection
 
-\startsection[title={The お-stem}]
+\startsection[title={The お-stem}, reference={sec:7b-o-stem}]
 
 Now we come the last sticky stem, the お-row sticky stem; and just as with the others, it's perfectly consistent. \JPN{買う} becomes \JPN{買お-}; \JPN{聞く} becomes \JPN{聞こ-}; \JPN{話す} becomes \JPN{話そ-}.
 
-\start
-  \StemsTable{6}{green}
-  \placetable[here]{
-    お-stem: Change the final kana of the verb to the corresponding お-kana.}
-  {\bTABLE
-    \bTR
-      \bTD\eTD  \bTD\eTD  \bTD\eTD \bTD\Leftarrow{}\eTD \bTD\Longleftarrow{}\eTD \bTD \blacktriangledown{}\eTD
-    \eTR\bTR
-      \bTD \JPN{買う} kau \rightarrow{} \JPN{買お-} kao- \eTD
-      \bTD あ\eTD  \bTD い\eTD  \bTD う\eTD  \bTD え\eTD  \bTD お\eTD
-    \eTR\bTR
-      \bTD \JPN{聞く} kiku \rightarrow{} \JPN{聞こ-} kiko- \eTD
-      \bTD か\eTD  \bTD き\eTD  \bTD く\eTD  \bTD け\eTD  \bTD こ\eTD
-    \eTR\bTR
-      \bTD \JPN{話す} hanasu \rightarrow{} \JPN{話そ-} hanaso- \eTD
-      \bTD さ\eTD  \bTD し\eTD  \bTD す\eTD  \bTD せ\eTD  \bTD そ\eTD
-    \eTR\bTR
-      \bTD \JPN{保つ} motsu \rightarrow{} \JPN{保と-} moto- \eTD
-      \bTD た\eTD  \bTD ち\eTD  \bTD つ\eTD  \bTD て\eTD  \bTD と\eTD
-    \eTR\bTR
-      \bTD \JPN{死ぬ} shinu \rightarrow{} \JPN{死の-} shino- \eTD
-      \bTD な\eTD  \bTD に\eTD  \bTD ぬ\eTD  \bTD ね\eTD  \bTD の\eTD
-    \eTR\bTR
-      \bTD \JPN{飛ぶ} tobu \rightarrow{} \JPN{飛ぼ-} tobo- \eTD
-      \bTD ば\eTD  \bTD び\eTD  \bTD ぶ\eTD  \bTD べ\eTD  \bTD ぼ\eTD
-    \eTR\bTR
-      \bTD \JPN{飲む} nomu \rightarrow{} \JPN{飲も-} nomo- \eTD
-      \bTD ま\eTD  \bTD み\eTD  \bTD む\eTD  \bTD め\eTD  \bTD も\eTD
-    \eTR\bTR
-      \bTD \JPN{取る} toru \rightarrow{} \JPN{取ろ-} toro- \eTD
-      \bTD ら\eTD  \bTD り\eTD \bTD る\eTD \bTD れ\eTD  \bTD ろ\eTD
-    \eTR
-   \eTABLE}
- \stop
+\placetable[here]{
+  お-stem: Change the final kana of the verb to the corresponding お-kana.
+}{\TableOStem}
 
 And what we do with this sticky stem is attach {\bf う}, the {\em volitional form\/}; and, as you know, う when attached to お generally lengthens the お. So \JPN{買う} doesn't become \quotation{kao-u}, it becomes \JPN{\quotation{買おう}} \Phonetic{kaō}; \JPN{聞く} becomes \JPN{\quotation{聞こう}} \Phonetic{kikō}; \JPN{話す} becomes \JPN{\quotation{話そう}} \Phonetic{hanasō}.
 
