@@ -78,13 +78,17 @@
     [directory={../media/},
     maxheight=13.0em]
   
-  \setupframedtext[align=normal,verytolerant]
+  \setupframedtext[align=normal]
 
   % Keep section headers with some lines of their initial paragraph
   \setuphead[section][before={\testpage[4]}]
   \setuphead[subsection][before={\testpage[2]}]
   \setuphead[section][hang=line]
-  
+
+  % Unlike 'packed', allow page breaks between items.
+  \setupitemize[each][nowhite,before,after]
+  \setupitemize[2][symbol=4]
+
   % Shortcut for temporary language switch inline with main text.
   \define[1]\JPN{\start\language[ja]#1\stop}
   
