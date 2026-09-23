@@ -89,6 +89,16 @@
   \setupitemize[each][nowhite,before,after]
   \setupitemize[2][symbol=4]
 
+  \defineitemgroup[Exercises]
+  \setupitemgroup[Exercises][each][n]
+  \defineitemgroup[Vocabulary]
+  \setupitemgroup[Vocabulary][each][nowhite,after]
+  \setupitemgroup[Vocabulary][
+    symbol=5,
+    symalign=flushright,
+    distance=0.5em,
+  ]
+
   % Shortcut for temporary language switch inline with main text.
   \define[1]\JPN{\start\language[ja]#1\stop}
   
