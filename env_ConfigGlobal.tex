@@ -1,16 +1,18 @@
 \startenvironment env_ConfigGlobal
 
   %%%%% FONTS %%%%%
-  \definefallbackfamily[main][rm][BIZUDPMincho][preset=range:japanese]
-  \definefontfamily[main][rm][LinguisticsPro]
-  
+  \definefallbackfamily[main][rm] [BIZUDPMincho][preset=range:japanese]
+  \definefontfamily[main][rm]     [LinguisticsPro]
+  \definefallbackfamily[main][ss] [HiraginoKakuGothicInterface][preset=range:japanese]
+  \definefontfamily[main][ss]     [AtkinsonHyperlegible]
+
   % Enable for line breaking across CJK words
   \setscript[nihongo]
-  
+
   % NB: Each family only supports certain sizes; lookup which ones are available.
   \setupbodyfont[main,rm,12pt]
   \usecolors[solarized]
-  
+
   %%%%% TABLES %%%%%
   \definecharacter NUT \utfchar{0x2002}
 
@@ -25,18 +27,18 @@
     clip currentpicture to OverlayBox;
     setbounds currentpicture to OverlayBox;
   \stopuseMPgraphic
-  
+
   \startuseMPgraphic{MP:upperCorner}
     draw topboundary OverlayBox withpen pensquare scaled 4pt;
     draw rightboundary OverlayBox withpen pensquare scaled 4pt;
     clip currentpicture to OverlayBox;
     setbounds currentpicture to OverlayBox;
   \stopuseMPgraphic
-  
+
   \defineoverlay[OL:thickRight][\useMPgraphic{MP:thickRight}]
   \defineoverlay[OL:thickTop][\useMPgraphic{MP:thickTop}]
   \defineoverlay[OL:upperCorner][\useMPgraphic{MP:upperCorner}]
-  
+
   \startsetups[DefaultTable]
   \setupTABLE[
     direction=reverse,
@@ -45,14 +47,14 @@
     aligncharacter=yes,
     align={middle,lohi},
     offset=0.5em]
-  \setupTABLE[row][first][background={OL:thickTop}]
+  \setupTABLE[row][first]   [background={OL:thickTop}]
   \setupTABLE[column][first][background={OL:thickRight}]
-  \setupTABLE[1][1][background={OL:upperCorner}]
+  \setupTABLE[1][1]         [background={OL:upperCorner}]
   \stopsetups
-  
+
   % Use symbol-based numbering
   \setupnotation[footnote][numberconversion=set 2, way=bychapter]
-  
+
   %%%%% LAYOUT %%%%%
   \setupwhitespace[big]   % Paragraph spacing
   \setupinterlinespace[line=4.0ex]  % Line spacing
@@ -68,22 +70,36 @@
     % Necessary to make layout fill the entire page.
     width=fit,
     height=fit]
-  
+
   \setupheadertexts % Reset
   \setupheadertexts [chapter] [pagenumber] [pagenumber] [chapter]
+  \definetext[ChapterFooter][footer] [] [pagenumber] [pagenumber] []
   \setuppagenumbering[alternative=doublesided]
-    
+  \setuphead[chapter][
+    page=yes,
+    style={\sans\bf\tfd},
+    header=high,
+    footer=ChapterFooter]
+  \setuphead[section][
+    before={\testpage[4]},
+    hang=line,
+    style={\sans\bf\tfc},]
+  \setuphead[subsection][
+    before={\testpage[4]},
+    style={\sans\bi\tfa},]
+  % Display of components in ToC
+  \setuplist[section]   [numbersegments=section]
+  \setuplist[subsection][numbersegments=subsection]
+  % Captions on floats
+  \setupcaption[table]  [way=bytext]
+  \setupcaption[figure] [way=bychapter, prefixsegments=chapter]
+
   % Path is relative to the calling file, not this environment file.
   \setupexternalfigures
     [directory={../media/},
     maxheight=13.0em]
-  
-  \setupframedtext[align=normal]
 
-  % Keep section headers with some lines of their initial paragraph
-  \setuphead[section][before={\testpage[4]}]
-  \setuphead[subsection][before={\testpage[4]}]
-  \setuphead[section][hang=line]
+  \setupframedtext[align=normal]
 
   % Unlike 'packed', allow page breaks between items.
   \setupitemize[each][nowhite,after]
@@ -96,15 +112,14 @@
   \setupitemgroup[Vocabulary][
     symbol=5,
     symalign=flushright,
-    distance=0.5em,
-  ]
+    distance=0.5em,]
 
   % Shortcut for temporary language switch inline with main text.
   \define[1]\JPN{\start\language[ja]#1\stop}
-  
+
   % さくら appears a lot, so render her name in a special way.
   \define\Sakura{\dontleavehmode\hbox{\JPN{さくら}}}
-  
+
   % Japanese punctuation for a fill-in-the-blank stand-in word.
   \define\Whatev{\dontleavehmode\hbox{\bigcirc{}\bigcirc{}}}
 
@@ -114,7 +129,7 @@
       \quote{#2}
     \stopframedtext
   }
-  
+
   % A side comment by Dolly-sensei; more relevant to the main text than a footnote.
     \define[1]\Aside{
     \startframedtext[frame=off]
