@@ -4,7 +4,12 @@
 \startproduct OrganicJapanese-en
 
 \startfrontmatter
-  \completecontent
+  \starttitle[title={Table of Contents}]
+    \placecontent[criterium=all]
+    % NB: This page break is necessary to apply correct header/footer settings
+    % in the case where the ToC chapter is shorter than 1 full page.
+    \page[yes]
+  \stoptitle
 \stopfrontmatter
 
 \startbodymatter
@@ -19,9 +24,12 @@
   \component Lesson19
 \stopbodymatter
 
-\startbackmatter
+\startappendices
   \component AppendixKana
   \component AppendixExerciseAnswers
+\stopappendices
+
+\startbackmatter
   \component Glossary
 \stopbackmatter
 
