@@ -137,9 +137,15 @@
     \stopframedtext
   }
 
-  \definedelimitedtext[Grapheme] [left=\utfchar{0x3008}, right=\utfchar{0x3009}]
-  \definedelimitedtext[Phoneme] [left=/, right=/]
-  \definedelimitedtext[Phonetic] [left=\utfchar{0x005B}, right=\utfchar{0x005D}]
+  % Angle brackets
+  \definedelimitedtext[Grapheme]  [left=\utfchar{0x3008}, right=\utfchar{0x3009}]
+  % Slashes
+  \definedelimitedtext[Phoneme]   [left=/, right=/]
+  % Square brackets
+  \definedelimitedtext[Phonetic]  [left=\utfchar{0x005B}, right=\utfchar{0x005D}]
+  % Lenticular brackets
   \definedelimitedtext[Highlight] [left=\utfchar{0x3010}, right=\utfchar{0x3011}]
+  % Halfwidth corner brackets
+  \definedelimitedtext[HalfQ]     [left=\utfchar{0xFF62}, right=\utfchar{0xFF63}]
 
 \stopenvironment
