@@ -222,6 +222,7 @@
   \setupitemize[each][nowhite,after]
   \setupitemize[2][symbol=4]
 
+  % Lesson exercises/worksheets
   \defineitemgroup[Exercises]
   \setupitemgroup[Exercises][each][n]
   \defineitemgroup[Vocabulary]
@@ -230,6 +231,10 @@
     symbol=5,
     symalign=flushright,
     distance=0.5em,]
+  \definehead[LessonWorksheet][section]
+  % Ignore the first argument, since we want to only render the text
+  \define[2]\ExercisesHeadStyle {#2}
+  \setuphead[LessonWorksheet] [sectionsegments=chapter, command=\ExercisesHeadStyle]
 
   %%%%% CUSTOM MACROS %%%%%
   % Shortcut for temporary language switch inline with main text.
