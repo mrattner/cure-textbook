@@ -12,6 +12,8 @@
   % Encourage line breaks where certain characters appear
   \definebreakpoint[compound] [・][nleft=0, nright=0, type=1]
   \setbreakpoints[compound]
+  % Labels other than the builtin "Content", "Figure", etc.
+  \definelabelclass[CustomLabel]
 
   % NB: Each family only supports certain sizes; lookup which ones are available.
   % defined: 4pt 5pt 6pt 7pt 8pt 9pt 10pt 11pt 12pt 14.4pt 20.7pt 20.7pt
@@ -129,7 +131,7 @@
          topframe=on,
          rulethickness=3pt,
          framecolor=violet,
-         foregroundcolor=violet,
+         foregroundcolor=base02,
          width=broad,]
         \setuplocalinterlinespace[1pt]
         \switchtobodyfont[main,ss,20.7pt]#2
@@ -257,11 +259,26 @@
   }
 
   % A side comment by Dolly-sensei; more relevant to the main text than a footnote.
-  \define[1]\Aside{
-    \startframedtext[frame=off]
-    {\sl #1\/}
-    \stopframedtext
-  }
+  \definetextbackground[Aside]
+    [location=paragraph,
+     frame=off,
+     backgroundcolor=base3,
+     color=base02,
+     style={\ss\setupinterlinespace[small]},
+     topoffset=1em,
+     bottomoffset=1em,
+     rightoffset=2em,
+     leftoffset=2em,]
+  % Comment from the transcribers or from me, not Dolly-sensei
+  \defineenumeration[EditorsNote]
+    [alternative=serried,
+     before=\dontleavehmode,
+     number=no,
+     width=fit,
+     text=\CustomLabeltext{ednote},
+     headstyle=\ss\bf,
+     headcolor=base01,
+     color=base00,]
 
   % Angle brackets
   \definedelimitedtext[Grapheme]  [left=\utfchar{0x3008}, right=\utfchar{0x3009}]
