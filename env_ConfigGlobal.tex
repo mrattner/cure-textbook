@@ -8,6 +8,9 @@
 
   % Enable for line breaking across CJK words
   \setscript[nihongo]
+  % Encourage line breaks where certain characters appear
+  \definebreakpoint[compound] [・][nleft=0, nright=0, type=1]
+  \setbreakpoints[compound]
 
   % NB: Each family only supports certain sizes; lookup which ones are available.
   \setupbodyfont[main,rm,12pt]
@@ -117,11 +120,14 @@
   % Shortcut for temporary language switch inline with main text.
   \define[1]\JPN{\start\language[ja]#1\stop}
 
+  % An inline unbreakable horizontal box
+  \define[1]\Nobreak{\dontleavehmode\hbox{#1}}
+
   % さくら appears a lot, so render her name in a special way.
-  \define\Sakura{\dontleavehmode\hbox{\JPN{さくら}}}
+  \define\Sakura{\Nobreak{\JPN{さくら}}}
 
   % Japanese punctuation for a fill-in-the-blank stand-in word.
-  \define\Whatev{\dontleavehmode\hbox{\bigcirc{}\bigcirc{}}}
+  \define\Whatev{\Nobreak{\bigcirc{}\bigcirc{}}}
 
   % Custom macro for inserting a glossed example sentence.
   \define[2]\Gloss{
