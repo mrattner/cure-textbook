@@ -1,4 +1,23 @@
-Silent { \environment \component \completecontent
-  \bTABLE \eTABLE \bTR \eTR \bTD \eTD \placelocalfootnotes \crlf \flushsidefloats }
-WordDash { 0 }
-DashExcpt { topic--comment Topic--comment Topic--Comment topic--subject }
+Silent {
+  \environment
+  \component
+  \completecontent
+  \bTABLE \eTABLE \bTR \eTR \bTD \eTD
+  \crlf
+  \flushsidefloats
+}[
+  \\place.*
+]
+HyphDash { 1 }
+WordDash { 3 }
+
+# These are case sensitive
+DashExcpt {
+  Topic--comment
+  Topic--Comment
+  topic--subject }
+
+CmdSpaceStyle = Both
+
+# 'Space in front of parenthesis' W36 not applicable in Japanese context.
+CmdLine { -v2 -n36 }

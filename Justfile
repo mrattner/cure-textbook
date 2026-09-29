@@ -38,6 +38,4 @@ nextfigure IMAGE_NAME:
 # Run the MetaTeX checker and the ChkTeX linter
 check:
     mtxrun --script check **/*.tex
-    @# 'Space in front of parenthesis' W36 not applicable in Japanese context.
-    @# 'Inter-sentence space' W13 has false positives, not very useful.
-    chktex -n36 -n13 -v --localrc .chktexrc **/*.tex
+    chktex -q --localrc .chktexrc **/*.tex
