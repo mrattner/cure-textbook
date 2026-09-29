@@ -8,6 +8,14 @@ Silent {
 }[
   \\place.*
 ]
+UserWarn {
+  \godown \indenting \noindenting \addff \defineblank \definenumber
+  \definestructureconversionset \setff \startMPenvironment
+  \definestructurelevels \startstructurelevel
+  \startitemgroupcolumns \startboxedcolumns \startcolumns \setupcolumns
+  # (Case sensitive) Use TABLE instead
+  \setuptable \starttable
+}
 HyphDash { 1 }
 WordDash { 3 }
 
