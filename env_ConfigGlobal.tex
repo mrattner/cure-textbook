@@ -5,7 +5,7 @@
   \definefontfamily[main][rm]     [LinguisticsPro]
   \definefallbackfamily[main][ss] [HiraginoKakuGothicInterface][preset=range:japanese]
   \definefontfamily[main][ss]     [AtkinsonHyperlegible]
-  \definefontfamily[fancy][rm]    [gentium]
+  \definefontfamily[fancy][rm]    [iwonacondheavy]
 
   % Enable for line breaking across CJK words
   \setscript[nihongo]
@@ -18,6 +18,7 @@
   % NB: Each family only supports certain sizes; lookup which ones are available.
   % defined: 4pt 5pt 6pt 7pt 8pt 9pt 10pt 11pt 12pt 14.4pt 20.7pt 20.7pt
   \setupbodyfont[main,rm,12pt]
+  \definebodyfontenvironment[12pt][interlinespace=21pt] % Need enough space for rubytext
   \usecolors[solarized]
 
   %%%%% TABLES %%%%%
@@ -63,20 +64,23 @@
   \setupnotation[footnote][numberconversion=set 2, way=bychapter]
 
   %%%%% LAYOUT %%%%%
-  \setupwhitespace[big]   % Paragraph spacing
-  \setupinterlinespace[line=4.0ex]  % Line spacing
+  \setupwhitespace[small]   % Paragraph spacing
+  \setupindenting[yes,big,next]
   \setuppapersize[letter]
   \setuplayout[
-    topspace=0.25in,
-    backspace=0.5in,
-    edge=0.0in,
-    margin=0.0in,
-    bottom=0.25in,
-    footer=0.0in,
-    footerdistance=0.0in,
-    % Necessary to make layout fill the entire page.
-    width=fit,
-    height=fit]
+    location=doublesided, % required if pagenumbering alternative=doublesided
+    backspace=2.5cm,
+    cutspace=2.5cm,
+    topspace=1.2cm,
+    topdistance=0.0cm,
+    bottomspace=1.2cm,
+    bottomdistance=0.0cm,
+    header=0.65cm,
+    footer=0.65cm,
+    headerdistance=0.7cm,   % between header and text
+    footerdistance=0.35cm,  % between footer and text
+    width=middle,
+    height=middle,]
 
   \setupheadertexts % Reset
   \setupheadertexts [section] [pagenumber] [pagenumber] [chapter]
@@ -88,34 +92,8 @@
   \definestructureseparatorset[SectioningSeparators]
     [:, -, , .][]
 
-  % First argument: number, Second argument: title
-  \define[2]\ChapterHeadStyle {
-    \setbox\scratchbox\hbox{%
-      \startframed[
-          align={lohi},
-          frame=off,
-          roffset=0.5em,
-          framecolor=violet,
-          foregroundcolor=violet,
-          rframeoffset=0.5em,
-          rightframe=on,
-          rulethickness=3pt,]
-        \switchtobodyfont[fancy,rm,32pt]{\bi #1}
-      \stopframed}%
-      % Measure the width of the scratch box to subtract from hsize
-      \edef\SideWidth{\the\wd\scratchbox}
-      \box\scratchbox
-      \startframed[
-          align={flushleft,nothyphenated,end,verytolerant},
-          frame=off,
-          bottomframe=on,
-          rulethickness=2pt,
-          framecolor=violet,
-          foregroundcolor=base02,
-          width=\the\dimexpr\hsize-\SideWidth\relax,]
-        \switchtobodyfont[main,ss,20.7pt]
-        \setuplocalinterlinespace[line=2.0ex]#2
-      \stopframed
+  \define[1]\ChapterNumStyle {
+    \margintitle{\switchtobodyfont[fancy,rm,20.7pt]\color[violet]{\bfd#1}}
   }
   % Different chapter head style for non-bodymatter
   \define[2]\AltChapterHeadStyle {
@@ -143,29 +121,38 @@
   \stopsetups
 
   \setuphead[section,subsection,subsubsection]
-    [interlinespace=1pt,]
+    [interlinespace=1pt,
+     alternative=margin,
+     indentnext=no,]
   \setuphead[chapter]
     [page=yes,
      header=high,
      footer=ChapterFooter,]
   \setuphead[section]
-    [hang=line,
-     style={\switchtobodyfont[main,ss,20.7pt]\bf},
-     textcolor=base03,
+    [style={\switchtobodyfont[main,ss,20.7pt]\bf},
+     textcolor=base02,
      numbercolor=violet,
-     before={\blank[2*big]\testpage[4]},]
+     before={\blank[2*big]\testpage[4]},
+     after={\blank[medium]},]
   \setuphead[subsection]
     [style={\switchtobodyfont[main,ss,17.3pt]},
      textcolor=base02,
      numberstyle=\bf,
      numbercolor=cyan,
-     before={\blank[medium]\testpage[4]},]
+     before={\blank[2*big]\testpage[4]},
+     after={\blank[medium]},]
 
   \startsectionblockenvironment[bodypart]
     \setupheads[
       sectionconversionset=SectioningConversion,
       sectionseparatorset=SectioningSeparators,]
-    \setuphead[chapter] [command=\ChapterHeadStyle,]
+    \setuphead[chapter][
+       style={\setuplocalinterlinespace[line=2.0ex]},
+       textcolor=base02,
+       textstyle={\switchtobodyfont[main,ss,20.7pt]\tfb},
+       align={end,nothyphenated,verytolerant},
+       numbercommand=\ChapterNumStyle,
+       after={\blank[3*big]}]
   \stopsectionblockenvironment
   \startsectionblockenvironment[frontpart]
     \setup{NonBodyChapterHeadStyle}
@@ -218,25 +205,38 @@
     [directory={../media/},
     maxheight=13.0em,]
 
-  \setupframedtext[align=normal]
+  \setupframedtext[align=normal,after=\noindentation,]
 
   % Unlike 'packed', allow page breaks between items.
-  \setupitemize[each][nowhite,after]
-  \setupitemize[2][symbol=4]
+  \setupitemize[each] [nowhite,after]
+  \setupitemize[2]
+    [symbol=4,]
 
   % Lesson exercises/worksheets
   \defineitemgroup[Exercises]
-  \setupitemgroup[Exercises][each][n]
+  \setupitemgroup[Exercises]
+    [each]
+    [n]
+    [before={\blank[none]},
+     inbetween={\blank[medium]},
+     indentnext=no,]
   \defineitemgroup[Vocabulary]
-  \setupitemgroup[Vocabulary][each][nowhite,after]
-  \setupitemgroup[Vocabulary][
-    symbol=5,
-    symalign=flushright,
-    distance=0.5em,]
+  \setupitemgroup[Vocabulary]
+    [each]
+    [nowhite,after]
+    [symbol=5,
+     symalign=flushright,
+     distance=0.5em,]
   \definehead[LessonWorksheet][section]
   % Ignore the first argument, since we want to only render the text
   \define[2]\ExercisesHeadStyle {#2}
-  \setuphead[LessonWorksheet] [sectionsegments=chapter, command=\ExercisesHeadStyle]
+  \setuphead[LessonWorksheet]
+    [sectionsegments=chapter,
+     command=\ExercisesHeadStyle,
+     textcolor=base02,
+     page=yes,
+     header=high,
+     footer=ChapterFooter,]
 
   %%%%% CUSTOM MACROS %%%%%
   % Shortcut for temporary language switch inline with main text.
@@ -262,17 +262,19 @@
   \definetextbackground[Aside]
     [location=paragraph,
      frame=off,
+     before=\blank[big],
+     after=\blank[big],
      backgroundcolor=base3,
      color=base02,
      style={\ss\setupinterlinespace[small]},
-     topoffset=1em,
+     topoffset=0.8em,
      bottomoffset=1em,
-     rightoffset=2em,
-     leftoffset=2em,]
+     rightoffset=1em,
+     leftoffset=1em,]
   % Comment from the transcribers or from me, not Dolly-sensei
   \defineenumeration[EditorsNote]
     [alternative=serried,
-     before=\dontleavehmode,
+     before=\dontleavehmode\noindentation,
      number=no,
      width=fit,
      text=\CustomLabeltext{ednote},
