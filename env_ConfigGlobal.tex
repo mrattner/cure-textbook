@@ -205,7 +205,9 @@
     [directory={../media/},
     maxheight=13.0em,]
 
-  \setupframedtext[align=normal,after=\noindentation,]
+  \setupframedtext[
+    align=normal,
+    after={\blank[medium]\noindentation},]
 
   % Unlike 'packed', allow page breaks between items.
   \setupitemize[each] [nowhite,after]
@@ -266,7 +268,7 @@
      after=\blank[big],
      backgroundcolor=base3,
      color=base02,
-     style={\ss\setupinterlinespace[small]},
+     style={\ss\setupinterlinespace[small]\noindentation},
      topoffset=0.8em,
      bottomoffset=1em,
      rightoffset=1em,
