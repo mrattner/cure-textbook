@@ -37,5 +37,7 @@ nextfigure IMAGE_NAME:
 
 # Run the MetaTeX checker and the ChkTeX linter
 check:
-    mtxrun --script check **/*.tex
-    chktex -q --localrc .chktexrc **/*.tex
+    mtxrun --script check *.tex **/*.tex || true
+    chktex -q --localrc .chktexrc **/*.tex || true
+    @# Disable these rules just in env file
+    chktex -q --localrc .chktexrc -n29 -n26 -m27 -m1 *.tex

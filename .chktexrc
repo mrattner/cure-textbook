@@ -5,16 +5,25 @@ Silent {
   \bTABLE \eTABLE \bTR \eTR \bTD \eTD
   \crlf
   \flushsidefloats
+  \indentation
+  \noindentation
 }[
   \\place.*
 ]
+# opt/lmtx is the installation path on my own system; path seps are Unix-y.
+TeXInputs { /opt/lmtx/tex/texmf-context/tex/context/sample// }
 UserWarn {
   \godown \indenting \noindenting \addff \defineblank \definenumber
   \definestructureconversionset \setff \startMPenvironment
   \definestructurelevels \startstructurelevel
   \startitemgroupcolumns \startboxedcolumns \startcolumns \setupcolumns
+  \begingroup \endgroup \autostarttext \autostoptext
   # (Case sensitive) Use TABLE instead
   \setuptable \starttable
+}
+UserWarnRegex {
+  (?!#Use! group! instead! of! bare! start)\\start[^A-Za-z]
+  (?!#Use! group! instead! of! bare! stop)\\stop[^A-Za-z]
 }
 HyphDash { 1 }
 WordDash { 3 }

@@ -83,20 +83,20 @@
     height=middle,]
 
   \setupheadertexts % Reset
-  \setupheadertexts [section] [pagenumber] [pagenumber] [chapter]
+  \setupheadertexts[section] [pagenumber] [pagenumber] [chapter]
   \definetext[ChapterFooter][footer] [] [pagenumber] [pagenumber] []
   \setuppagenumbering[alternative=doublesided]
-  \definestructureconversionset[SectioningConversion]
+  \defineconversionset[SectioningConversion]
     [Romannumerals, numbers, numbers, characters, romannumerals]
     [numbers]
   \definestructureseparatorset[SectioningSeparators]
     [:, -, , .][]
 
-  \define[1]\ChapterNumStyle {
+  \define[1]\ChapterNumStyle{
     \margintitle{\switchtobodyfont[fancy,rm,20.7pt]\color[violet]{\bfd#1}}
   }
   % Different chapter head style for non-bodymatter
-  \define[2]\AltChapterHeadStyle {
+  \define[2]\AltChapterHeadStyle{
     \setuplocalinterlinespace[small]
     \vbox{
       \hbox{\startframed[frame=off,strut=no,foregroundcolor=violet,]
@@ -201,8 +201,8 @@
      prefixconnector={-},]
 
   % Path is relative to the calling file, not this environment file.
-  \setupexternalfigures
-    [directory={../media/},
+  \setupexternalfigures[
+    directory={../media/},
     maxheight=13.0em,]
 
   \setupframedtext[
@@ -231,7 +231,7 @@
      distance=0.5em,]
   \definehead[LessonWorksheet][section]
   % Ignore the first argument, since we want to only render the text
-  \define[2]\ExercisesHeadStyle {#2}
+  \define[2]\ExercisesHeadStyle{#2}
   \setuphead[LessonWorksheet]
     [sectionsegments=chapter,
      command=\ExercisesHeadStyle,
@@ -242,7 +242,7 @@
 
   %%%%% CUSTOM MACROS %%%%%
   % Shortcut for temporary language switch inline with main text.
-  \define[1]\JPN{\start\language[ja]#1\stop}
+  \define[1]\JPN{\begingroup\language[ja]#1\endgroup}
 
   % An inline unbreakable horizontal box
   \define[1]\Nobreak{\dontleavehmode\hbox{#1}}
