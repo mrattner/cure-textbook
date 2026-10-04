@@ -1,0 +1,73 @@
+\startenvironment env_Macros
+
+% Lesson exercises/worksheets
+\defineitemgroup[Exercises]
+\setupitemgroup[Exercises]
+  [each]
+  [n]
+  [before={\blank[none]},
+   inbetween={\blank[medium]},
+   indentnext=no,]
+\defineitemgroup[Vocabulary]
+\setupitemgroup[Vocabulary]
+  [each]
+  [nowhite,after]
+  [symbol=5,
+   symalign=flushright,
+   distance=0.5em,]
+
+% Shortcut for temporary language switch inline with main text.
+\define[1]\JPN{\begingroup\language[ja]#1\endgroup}
+
+% An inline unbreakable horizontal box
+\define[1]\Nobreak{\dontleavehmode\hbox{#1}}
+
+% さくら appears a lot, so render her name in a special way.
+\define\Sakura{\Nobreak{\JPN{さくら}}}
+
+% Japanese punctuation for a fill-in-the-blank stand-in word.
+\define\Whatev{\Nobreak{\bigcirc{}\bigcirc{}}}
+
+% Custom macro for inserting a glossed example sentence.
+\define[2]\Gloss{
+  \startframedtext\JPN{#1}\crlf
+    \quote{#2}
+  \stopframedtext
+}
+
+% A side comment by Dolly-sensei; more relevant to the main text than a footnote.
+\definetextbackground[Aside]
+  [location=paragraph,
+   frame=off,
+   before=\blank[big],
+   after=\blank[big],
+   backgroundcolor=base3,
+   color=base02,
+   style={\ss\setupinterlinespace[small]\noindentation},
+   topoffset=0.8em,
+   bottomoffset=1em,
+   rightoffset=1em,
+   leftoffset=1em,]
+% Comment from the transcribers or from me, not Dolly-sensei
+\defineenumeration[EditorsNote]
+  [alternative=serried,
+   before=\dontleavehmode\noindentation,
+   number=no,
+   width=fit,
+   text=\CustomLabeltext{ednote},
+   headstyle=\ss\bf,
+   headcolor=base01,
+   color=base00,]
+
+% Angle brackets
+\definedelimitedtext[Grapheme]  [left=\utfchar{0x3008}, right=\utfchar{0x3009}]
+% Slashes
+\definedelimitedtext[Phoneme]   [left=/, right=/]
+% Square brackets
+\definedelimitedtext[Phonetic]  [left=\utfchar{0x005B}, right=\utfchar{0x005D}]
+% Lenticular brackets
+\definedelimitedtext[Highlight] [left=\utfchar{0x3010}, right=\utfchar{0x3011}]
+% Halfwidth corner brackets
+\definedelimitedtext[HalfQ]     [left=\utfchar{0xFF62}, right=\utfchar{0xFF63}]
+
+\stopenvironment

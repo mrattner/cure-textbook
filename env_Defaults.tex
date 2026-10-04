@@ -1,0 +1,51 @@
+\startenvironment env_Defaults
+
+% Use symbol-based numbering
+\setupnotation[footnote][numberconversion=set 2, way=bychapter]
+
+% Captions on floats
+\setupcaption[table,figure,intermezzo]
+   % Note: Setting interline space doesn't seem to work here.
+  [style={\switchtobodyfont[main,ss,11pt]},
+   align={nothyphenated,end,hz,stretch,verytolerant},
+   headstyle={\bf},
+   headcolor=base03,
+   headseparator={\ \bullet},
+   distance=0.7ex,]
+\setupcaption[table]  [way=bytext,prefix=no]
+\setupcaption[figure]
+  [way=bychapter,
+   prefixsegments=chapter,
+   prefixconnector={-},]
+
+% Path is relative to the calling file, not this environment file.
+\setupexternalfigures[
+  directory={../media/},
+  maxheight=13.0em,]
+
+\setupframedtext[
+  align=normal,
+  after={\blank[medium]\noindentation},]
+
+% Unlike 'packed', allow page breaks between items.
+\setupitemize[each] [nowhite,after]
+\setupitemize[2]
+  [symbol=4,]
+
+%%%%% TABLE OF CONTENTS %%%%%
+\setupcombinedlist[content]
+  [list={chapter},
+   levels=1,]
+
+\setuplist[chapter]
+  [alternative=c,
+   style={\setuplocalinterlinespace[1pt]},
+   aligntitle=yes,
+   label=yes,
+   width=fit,
+   distance=1em,
+   numbercolor=violet,
+   numberstyle={\ss\bf},
+   stopper={.},]
+
+\stopenvironment

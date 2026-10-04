@@ -1,0 +1,30 @@
+\startenvironment env_Layout
+
+\setupwhitespace[small]   % Paragraph spacing
+\setupindenting[yes,big,next]
+\setuppapersize[letter]
+\setuppagenumbering[alternative=doublesided]
+\setuplayout[
+  location=doublesided, % required if pagenumbering alternative is doublesided
+  backspace=2.5cm,
+  cutspace=2.5cm,
+  topspace=1.2cm,
+  topdistance=0.0cm,
+  bottomspace=1.2cm,
+  bottomdistance=0.0cm,
+  header=0.65cm,
+  footer=0.65cm,
+  headerdistance=0.7cm,   % between header and text
+  footerdistance=0.35cm,  % between footer and text
+  width=middle,
+  height=middle,]
+
+\setupheadertexts % Reset
+\setupheadertexts[section] [pagenumber] [pagenumber] [chapter]
+
+\setupsectionblock[frontpart] [page=no]
+\setupsectionblock[bodypart]  [page=no]
+\setupsectionblock[appendix]  [page=no]
+\setupsectionblock[backpart]  [page=no]
+
+\stopenvironment

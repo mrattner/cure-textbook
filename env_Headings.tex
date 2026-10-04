@@ -1,0 +1,102 @@
+\startenvironment env_Headings
+
+\usecolors[solarized]
+\definetext[ChapterFooter][footer] [] [pagenumber] [pagenumber] []
+
+\setuphead[section,subsection,subsubsection]
+  [interlinespace=1pt,
+   alternative=margin,
+   indentnext=no,]
+
+\setuphead[chapter]
+  [page=yes,
+   header=high,
+   footer=ChapterFooter,]
+
+\setuphead[section]
+  [style={\switchtobodyfont[main,ss,20.7pt]\bf},
+   textcolor=base02,
+   numbercolor=violet,
+   before={\blank[2*big]\testpage[4]},
+   after={\blank[medium]},]
+
+\setuphead[subsection]
+  [style={\switchtobodyfont[main,ss,17.3pt]},
+   textcolor=base02,
+   numberstyle=\bf,
+   numbercolor=cyan,
+   before={\blank[2*big]\testpage[4]},
+   after={\blank[medium]},]
+
+%%%%% BODY CHAPTERS %%%%%
+\defineconversionset[SectioningConversion]
+  [Romannumerals, numbers, numbers, characters, romannumerals]
+  [numbers]
+\definestructureseparatorset[SectioningSeparators]
+  [:, -, , .][]
+
+\define[1]\ChapterNumStyle{
+  \margintitle{\switchtobodyfont[fancy,rm,20.7pt]\color[violet]{\bfd#1}}
+}
+\startsectionblockenvironment[bodypart]
+  \setupheads[
+    sectionconversionset=SectioningConversion,
+    sectionseparatorset=SectioningSeparators,]
+  \setuphead[chapter][
+     style={\setuplocalinterlinespace[line=2.0ex]},
+     textcolor=base02,
+     textstyle={\switchtobodyfont[main,ss,20.7pt]\tfb},
+     align={end,nothyphenated,verytolerant},
+     numbercommand=\ChapterNumStyle,
+     after={\blank[3*big]}]
+\stopsectionblockenvironment
+
+
+%%%%% NON-BODYMATTER CHAPTERS %%%%%
+\define[2]\AltChapterHeadStyle{
+  \setuplocalinterlinespace[small]
+  \vbox{
+    \hbox{\startframed[frame=off,strut=no,foregroundcolor=violet,]
+      \switchtobodyfont[fancy,rm,20.7pt]\tfc\cap{#1}
+    \stopframed}
+    \nointerlineskip
+    \hbox{\startframed
+      [frame=off,
+       align=normal,
+       topframe=on,
+       rulethickness=3pt,
+       framecolor=violet,
+       foregroundcolor=base02,
+       width=broad,]
+      \setuplocalinterlinespace[1pt]
+      \switchtobodyfont[main,ss,20.7pt]#2
+    \stopframed}
+  }
+}
+\startsetups[NonBodyChapterHeadStyle]
+  \setuphead[chapter] [command=\AltChapterHeadStyle,]
+\stopsetups
+
+\startsectionblockenvironment[frontpart]
+  \setup{NonBodyChapterHeadStyle}
+\stopsectionblockenvironment
+\startsectionblockenvironment[backpart]
+  \setup{NonBodyChapterHeadStyle}
+\stopsectionblockenvironment
+\startsectionblockenvironment[appendix]
+  \setup{NonBodyChapterHeadStyle}
+\stopsectionblockenvironment
+
+%%%%% EXERCISES SECTIONS %%%%%
+\definehead[LessonWorksheet][section]
+% Ignore the first argument, since we want to only render the text
+\define[2]\ExercisesHeadStyle{#2}
+\setuphead[LessonWorksheet]
+  [sectionsegments=chapter,
+   command=\ExercisesHeadStyle,
+   textcolor=base02,
+   page=yes,
+   header=high,
+   footer=ChapterFooter,]
+
+\stopenvironment
