@@ -17,10 +17,10 @@
    distance=0.5em,]
 
 % Shortcut for temporary language switch inline with main text.
-\define[1]\JPN{\begingroup\language[ja]#1\endgroup}
+\define[1]\JPN{\groupedcommand{\language[ja]}#1}
 
 % An inline unbreakable horizontal box
-\define[1]\Nobreak{\dontleavehmode\hbox{#1}}
+\define[1]\Nobreak{\groupedcommand{\dontleavehmode\hbox{#1}}}
 
 % さくら appears a lot, so render her name in a special way.
 \define\Sakura{\Nobreak{\JPN{さくら}}}
@@ -28,7 +28,7 @@
 % Japanese punctuation for a fill-in-the-blank stand-in word.
 \define\Whatev{\Nobreak{\bigcirc{}\bigcirc{}}}
 
-% Custom macro for inserting a glossed example sentence.
+% % Custom macro for inserting a glossed example sentence.
 \define[2]\Gloss{
   \startframedtext\JPN{#1}\crlf
     \quote{#2}
@@ -39,8 +39,8 @@
 \definetextbackground[Aside]
   [location=paragraph,
    frame=off,
-   before=\blank[big],
-   after=\blank[big],
+   before={\blank[big]},
+   after={\blank[big]},
    backgroundcolor=base3,
    color=base02,
    style={\ss\setupinterlinespace[small]\noindentation},
@@ -51,11 +51,11 @@
 % Comment from the transcribers or from me, not Dolly-sensei
 \defineenumeration[EditorsNote]
   [alternative=serried,
-   before=\dontleavehmode\noindentation,
+   before={\dontleavehmode\noindentation},
    number=no,
    width=fit,
-   text=\CustomLabeltext{ednote},
-   headstyle=\ss\bf,
+   text={\CustomLabeltext{ednote}},
+   headstyle={\ss\bf},
    headcolor=base01,
    color=base00,]
 
