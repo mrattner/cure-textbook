@@ -14,14 +14,14 @@
    footer=ChapterFooter,]
 
 \setuphead[section]
-  [style={\switchtobodyfont[main,ss,20.7pt]\bf},
+  [style={\ss\bfc},
    textcolor=base02,
    numbercolor=violet,
    before={\blank[2*big]\testpage[4]},
    after={\blank[medium]},]
 
 \setuphead[subsection]
-  [style={\switchtobodyfont[main,ss,17.3pt]},
+  [style={\ss\bfb},
    textcolor=base02,
    numberstyle=\bf,
    numbercolor=cyan,
@@ -36,16 +36,15 @@
   [:, -, , .][]
 
 \define[1]\ChapterNumStyle{
-  \margintitle{\switchtobodyfont[fancy,rm,20.7pt]\color[violet]{\bfd#1}}
+  \margintitle{\ss\bfd\color[violet]{#1}}
 }
 \startsectionblockenvironment[bodypart]
   \setupheads[
     sectionconversionset=SectioningConversion,
     sectionseparatorset=SectioningSeparators,]
   \setuphead[chapter][
-     style={\setuplocalinterlinespace[line=2.0ex]},
      textcolor=base02,
-     textstyle={\switchtobodyfont[main,ss,20.7pt]\tfb},
+     textstyle={\ssd\setupinterlinespace},
      align={end,nothyphenated,verytolerant},
      numbercommand=\ChapterNumStyle,
      after={\blank[3*big]}]
@@ -57,7 +56,7 @@
   \setuplocalinterlinespace[small]
   \vbox{
     \hbox{\startframed[frame=off,strut=no,foregroundcolor=violet,]
-      \switchtobodyfont[fancy,rm,20.7pt]\tfc\cap{#1}
+      \cgd\cap{#1}
     \stopframed}
     \nointerlineskip
     \hbox{\startframed
@@ -69,7 +68,7 @@
        foregroundcolor=base02,
        width=broad,]
       \setuplocalinterlinespace[1pt]
-      \switchtobodyfont[main,ss,20.7pt]#2
+      {\ssd #2}
     \stopframed}
   }
 }

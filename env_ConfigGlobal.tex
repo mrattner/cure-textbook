@@ -1,9 +1,12 @@
 \startenvironment env_ConfigGlobal
-  \environment env_Defaults
+  % Labels other than the builtin "Content", "Figure", etc.
+  \definelabelclass[CustomLabel]
+
   \environment env_Fonts
-  \environment env_Headings
   \environment env_Layout
+  \environment env_Defaults
   \environment env_Macros
+  \environment env_Headings
   \environment env_Tables
-  \environment env_VerbStemCharts
+  % \environment env_VerbStemCharts
 \stopenvironment

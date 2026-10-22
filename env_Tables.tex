@@ -1,7 +1,5 @@
 \startenvironment env_Tables
 
-\definecharacter NUT \utfchar{0x2002}
-
 % Graphically draw the outer borders, since rule thickness would apply to all sides
 \startuseMPgraphic{MP:thickRight}
   draw rightboundary OverlayBox withpen pensquare scaled 3pt;
@@ -29,10 +27,10 @@
 \setupTABLE[
   direction=reverse,
   rulethickness=0.25pt,
-  alignmentcharacter={text->\NUT{}},
+  alignmentcharacter={\,},
   aligncharacter=yes,
   align={middle,lohi},
-  offset=0.5em]
+  offset=0.5em,]
 \setupTABLE[row][first]   [background={OL:thickTop}]
 \setupTABLE[column][first][background={OL:thickRight}]
 \setupTABLE[1][1]         [background={OL:upperCorner}]
