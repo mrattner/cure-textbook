@@ -3,18 +3,18 @@ out_dir := 'out'
 # Compile ConTeXt to PDF
 compile TEX_FILEPATH:
     #!/usr/bin/env sh
-    set -euo pipefail
+    set -uo pipefail
     # The working directory must be the same as the source file being compiled
     # for component path resolution to work.
     cd $(dirname {{TEX_FILEPATH}})
-    context --errors=list $(basename {{TEX_FILEPATH}}) || echo 'Compilation failed'
-    # There isn't an option to set the output directory for `context`
-    # executable, so just move the output files afterward
-    mv *.{tuc,pdf,log,tua} {{justfile_directory()}}/{{out_dir}} || true
+    context --errors="*" --ansi --pipe --nostatistics $(basename {{TEX_FILEPATH}})
+    COMPILED_STATUS=$?
+    mv *.{tuc,pdf,log,tua} {{justfile_directory()}}/{{out_dir}}
+    exit $COMPILED_STATUS
 
 # Remove all files in the output dir
 clean:
-    rm {{justfile_directory()}}/{{out_dir}}/*.* || echo 'No outputs to clean.'
+    -rm {{justfile_directory()}}/{{out_dir}}/*.*
 
 # Convert the referenced image to PNG and save as next figure no.
 nextfigure IMAGE_NAME:
