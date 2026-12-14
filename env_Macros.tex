@@ -22,6 +22,26 @@
 % An inline unbreakable horizontal box
 \define[1]\Nobreak{\groupedcommand{\dontleavehmode\hbox{#1}}}
 
+% Workaround for an LMTX bug: attributes.registervalue (attr-ini.lmt) always
+% reuses slot 1 after the per-page cleanup, even if a \ruby carried over to the
+% next page still occupies it. That ruby then gets the wrong annotation, or the
+% run aborts with "attempt to double-free hlist node". Starting the search at
+% slot 1 instead of 0 makes it look for a slot that is really free. This
+% overrides an internal command, so recheck it after updating ConTeXt.
+\startluacode
+local checkvalues, counts = attributes.checkvalues, attributes.counts
+interfaces.implement {
+    name      = "cleanupattributes",
+    protected = true,
+    actions   = function()
+        checkvalues()
+        for _, c in next, counts do
+            if c[1] == 0 and c[2] > 0 then c[1] = 1 end
+        end
+    end,
+}
+\stopluacode
+
 % さくら appears a lot, so render her name in a special way.
 \define\Sakura{\Nobreak{\JPN{さくら}}}
 
