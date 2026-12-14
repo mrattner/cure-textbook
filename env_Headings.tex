@@ -36,29 +36,28 @@
   [:, -, , .][]
 
 \define[1]\ChapterNumStyle{
-  \margintitle{\ss\bfd\color[violet]{#1}}
+  \margintitle{\cgd\color[violet]{#1}}
 }
+
 \startsectionblockenvironment[bodypart]
   \setupheads[
     sectionconversionset=SectioningConversion,
     sectionseparatorset=SectioningSeparators,]
   \setuphead[chapter][
      textcolor=base02,
-     textstyle={\ssd\setupinterlinespace},
+     textstyle={\ssd\setuplocalinterlinespace[small]},
      align={end,nothyphenated,verytolerant},
      numbercommand=\ChapterNumStyle,
      after={\blank[3*big]}]
 \stopsectionblockenvironment
 
-
 %%%%% NON-BODYMATTER CHAPTERS %%%%%
 \define[2]\AltChapterHeadStyle{
-  \setuplocalinterlinespace[small]
   \vbox{
     \hbox{\startframed[frame=off,strut=no,foregroundcolor=violet,]
       \cgd\cap{#1}
     \stopframed}
-    \nointerlineskip
+    \nointerlineskip{}
     \hbox{\startframed
       [frame=off,
        align=normal,
@@ -67,13 +66,12 @@
        framecolor=violet,
        foregroundcolor=base02,
        width=broad,]
-      \setuplocalinterlinespace[1pt]
-      {\ssd #2}
+      {\ssd\setuplocalinterlinespace[1pt] #2}
     \stopframed}
   }
 }
 \startsetups[NonBodyChapterHeadStyle]
-  \setuphead[chapter] [command=\AltChapterHeadStyle,]
+  \setuphead[chapter][command=\AltChapterHeadStyle,]
 \stopsetups
 
 \startsectionblockenvironment[frontpart]
@@ -85,6 +83,12 @@
 \startsectionblockenvironment[appendix]
   \setup{NonBodyChapterHeadStyle}
 \stopsectionblockenvironment
+\setuphead[VariantChapter]
+  [command=\AltChapterHeadStyle,
+   textcolor=base02,
+   page=yes,
+   header=high,
+   footer=ChapterFooter,]
 
 %%%%% EXERCISES SECTIONS %%%%%
 \definehead[LessonWorksheet][section]

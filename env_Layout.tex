@@ -2,6 +2,7 @@
 
 \setupwhitespace[small]   % Paragraph spacing
 \setupindenting[yes,big,next]
+\setupinterlinespace[line=3.75ex] % More space for ruby annotations
 \setuppapersize[letter]
 \setuppagenumbering[alternative=doublesided]
 \setuplayout[
@@ -19,7 +20,7 @@
   width=middle,
   height=middle,]
 
-\setupheadertexts % Reset
+\setupheadertexts{} % Reset
 \setupheadertexts[section] [pagenumber] [pagenumber] [chapter]
 
 \setupsectionblock[frontpart] [page=no]
