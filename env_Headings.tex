@@ -66,12 +66,15 @@
        framecolor=violet,
        foregroundcolor=base02,
        width=broad,]
-      {\ssd\setuplocalinterlinespace[1pt] #2}
+      {#2}
     \stopframed}
   }
 }
 \startsetups[NonBodyChapterHeadStyle]
-  \setuphead[chapter][command=\AltChapterHeadStyle,]
+  \setuphead[chapter]
+    [command=\AltChapterHeadStyle,
+     textstyle={\ssd\setuplocalinterlinespace[1pt]},
+     numberstyle=\cgd,]
 \stopsetups
 
 \startsectionblockenvironment[frontpart]
@@ -85,6 +88,8 @@
 \stopsectionblockenvironment
 \setuphead[VariantChapter]
   [command=\AltChapterHeadStyle,
+   textstyle={\ssd\setuplocalinterlinespace[1pt]},
+   numberstyle=\cgd,
    textcolor=base02,
    page=yes,
    header=high,
