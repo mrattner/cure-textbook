@@ -15,6 +15,8 @@ also preserved in the `scripts` directory.
 Conversion of `.webp` images to PNG requires the `dwebp` executable, included in
 the `webp` utilities package.
 
+Taking snapshots of PDF as PNG requires `pdftoppm`, included in the `poppler` toolkit.
+
 ## Workflow tasks
 
 Repeatable shortcuts are defined as [Just](https://just.systems/) recipes for
@@ -28,6 +30,8 @@ convenience.
 - ```just nextfigure <image-name>```
   - Convert the given image from WEBP to PNG and save as the next incremented
     figure number in the `media/` directory.
+- ```just snapshot <page> [region]```
+  - Take a snapshot of a page or page region from the rendered PDF
 
 ## Style conventions
 
@@ -37,6 +41,7 @@ convenience.
 - Use Oxford comma in lists of 3 or more items.
 - <mark>Highlighting</mark> and `code` markup are replaced with the below text
   styles according to their purpose.
+- Surround em dashes `---` with spaces to allow TeX to adjust interword glue around them.
 - Surround references to written characters (graphemes) with ⟨angle brackets⟩.
 - Surround references to sounds (phonemes) with /slashes/.
 - For phonetic transcriptions in...
@@ -68,9 +73,9 @@ convenience.
 |---------|-----------|----------------|
 | ⟨Angle brackets⟩ | References to symbols or characters | (Define a custom delimited text macro) |
 | [Square brackets] | English phonetic transcription | `{[}fənɛtɪks{]}` |
-| Em dash ⟨&mdash;⟩ | English dash mark | `I used them---before AI did` |
+| Em dash ⟨&mdash;⟩ | English dash mark | `I used them --- before AI did` |
 | En dash ⟨&ndash;⟩ | Numerical ranges; linking relationships | `English--Japanese translation` |
-| Empty set symbol ⟨&empty;⟩ | Null subject ("zero-ga") | `\varnothing` |
+| Empty set symbol ⟨&empty;⟩ | Null subject ("zero-ga") | `\varnothing{}` |
 
 ### Japanese punctuation
 
