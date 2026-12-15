@@ -3,6 +3,10 @@
 \setupwhitespace[small]   % Paragraph spacing
 \setupindenting[yes,big,next]
 \setupinterlinespace[line=3.75ex] % More space for ruby annotations
+% Tighter leading for text that never carries ruby annotations. Values in ex
+% scale with the font size in effect where they are applied.
+\defineinterlinespace[Display][line=2.5ex] % chapter heads
+\defineinterlinespace[Caption][line=2.9ex] % float captions
 \setuppapersize[letter]
 \setuppagenumbering[alternative=doublesided]
 \setuplayout[
