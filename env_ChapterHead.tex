@@ -1,0 +1,80 @@
+\startenvironment env_ChapterHead
+
+%%%%% CHAPTER NUMBER %%%%%
+% Chapter number in the outer margin
+\definemeasure[ChapterTitleInset][.5em] % em of the title font
+% 1.5 times the d size (\cgd); sa scales the body font size
+\definefont[ChapterNumFont][name:iwonacondheavyregular*default sa 3.11]
+\define[1]\ChapterNumStyle{%
+  \inouter{%
+    \setbox\scratchboxone\hbox{\ssd H}%
+    \setbox\scratchboxtwo\hbox{\ChapterNumFont 0}%
+    \lower\dimexpr\ht\scratchboxtwo-\ht\scratchboxone\relax
+      \hbox{\smash{\ChapterNumFont\color[violet]{#1}}}}}
+
+%%%%% CHAPTER ORNAMENT %%%%%
+% Height measured within \ChapterTitleBesideOrnament to calculate font size
+\newdimen\ChapterTitleTwoLineHeight
+% Distance from the top of the text area to the top of the title's capitals
+% (strut height minus cap height)
+\newdimen\ChapterTitleCapOffset
+\define\ChapterOrnamentInkPercent{85}   % Based on ink height of a full-height glyph
+\definemeasure[ChapterOrnamentSize]     % Font size = column width
+  [\dimexpr\ChapterTitleTwoLineHeight*100/\ChapterOrnamentInkPercent\relax]
+\definemeasure[ChapterOrnamentGap][1em]
+\definemeasure[ChapterOrnamentLeading][1.1em]
+
+\definefont[ChapterOrnamentFont]
+  [name:yujisyukuregular*default at \measure{ChapterOrnamentSize}]
+
+\definelayer[ChapterOrnament]
+  [doublesided=yes,
+   width=\paperwidth,
+   height=\paperheight]
+\setupbackgrounds[page][background=ChapterOrnament]
+
+% Vertical column of kanji numerals
+\define[1]\ChapterOrnamentGlyph{\hbox{#1}}
+\define\ChapterOrnamentBox{%
+  \hbox to \measure{ChapterOrnamentSize}{%
+    \hss
+    \vbox{%
+      \ChapterOrnamentFont
+      \baselineskip \measure{ChapterOrnamentLeading}%
+      \lineskip     0pt
+      \lineskiplimit-\maxdimen
+      \color[base2]{%
+        \expandafter\handletokens\ChapterOrnamentText\with\ChapterOrnamentGlyph}}%
+    \hss}}
+
+% Place as background layer (a 2- or 3-character ornament will overlap bodytext)
+\define\PlaceChapterOrnament{%
+  \edef\ChapterOrnamentText{\convertnumber{cn}{\namedheadnumber{chapter}}}%
+  % odd: inner edge is on the left; box extends rightward into the text area
+  \setlayer[ChapterOrnament][odd]
+    [corner={left,top}, location=rb,x=\backspace,y=\dimexpr\topspace+\ChapterTitleCapOffset\relax]
+    {\ChapterOrnamentBox}%
+  % even: inner edge is on the right; with corner=right, location=lb extends the
+  % box leftward from the anchor (rb would place it outside the text area)
+  \setlayer[ChapterOrnament][even]
+    [corner={right,top},location=lb,x=\backspace,y=\dimexpr\topspace+\ChapterTitleCapOffset\relax]
+    {\ChapterOrnamentBox}}
+
+% Narrow the title to fit between ornament and chapter number
+% Title height is measured here because this is the only hook that runs in the
+% title font; the ornament size and column width derive from it
+\define[1]\ChapterTitleBesideOrnament{%
+  \setbox\scratchbox\hbox{H}%
+  \global\ChapterTitleTwoLineHeight\dimexpr\ht\scratchbox+\baselineskip\relax
+  \global\ChapterTitleCapOffset\dimexpr\strutht-\ht\scratchbox\relax
+  \doifbothsides % keep the stretch that align=outer adds into the skips
+    {\advanceby\leftskip {\measure{ChapterOrnamentSize}+\measure{ChapterOrnamentGap}}%
+     \advanceby\rightskip\measure{ChapterTitleInset}}%
+    {\advanceby\leftskip {\measure{ChapterOrnamentSize}+\measure{ChapterOrnamentGap}}%
+     \advanceby\rightskip\measure{ChapterTitleInset}}%
+    {\advanceby\rightskip{\measure{ChapterOrnamentSize}+\measure{ChapterOrnamentGap}}%
+     \advanceby\leftskip \measure{ChapterTitleInset}}%
+  \HeadTextBreakingSetup
+  #1}
+
+\stopenvironment

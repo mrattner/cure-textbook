@@ -7,6 +7,16 @@
 % Style the chapter/section titles in page headers
 \setupheader[leftstyle=\ssx,leftcolor=base01,]
 
+% Suppress line breaking between CJK characters in all headings
+\define\HeadTextBreakingSetup{%
+  \setscript[latin]%
+  \tolerance 10000\relax} % 10000 = infinite badness: any stretch accepted
+\define[1]\HeadTextBreaking{\HeadTextBreakingSetup#1}
+
+\setupheads
+  [align={flushleft,nothyphenated},
+   textcommand=\HeadTextBreaking]
+
 \setuphead[section,subsection,subsubsection]
   [interlinespace=1pt,
    alternative=margin,
@@ -40,9 +50,8 @@
 \definestructureseparatorset[SectioningSeparators]
   [:, -, , .][]
 
-\define[1]\ChapterNumStyle{
-  \margintitle{\cgd\color[violet]{#1}}
-}
+% Chapter number, ornament, and title macros used in \setuphead[chapter] below
+\environment env_ChapterHead
 
 \startsectionblockenvironment[bodypart]
   \setupheads[
@@ -51,9 +60,12 @@
   \setuphead[chapter][
      textcolor=base02,
      textstyle=\ssd,
-     align={end,nothyphenated,verytolerant},
+     align={outer,nothyphenated},
      numbercommand=\ChapterNumStyle,
-     after={\blank[3*big]}]
+     distance=0pt, % Line up wrapped titles on lefthand pages
+     textcommand=\ChapterTitleBesideOrnament,
+     after={\PlaceChapterOrnament
+            \blank[3*big]}]
 \stopsectionblockenvironment
 
 %%%%% NON-BODYMATTER CHAPTERS %%%%%
