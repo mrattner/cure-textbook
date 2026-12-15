@@ -1,7 +1,10 @@
 \startenvironment env_Headings
 
 \usecolors[solarized]
-\definetext[ChapterFooter][footer] [] [pagenumber] [pagenumber] []
+\definetext[ChapterFooter][footer] [\FooterRule] [pagenumber] [pagenumber] [\FooterRule]
+
+% Style the chapter/section titles in page headers
+\setupheader[leftstyle=\ssx,leftcolor=base01,]
 
 \setuphead[section,subsection,subsubsection]
   [interlinespace=1pt,
