@@ -1,20 +1,24 @@
 out_dir := 'out'
 
 # Compile ConTeXt to PDF
-compile TEX_FILEPATH:
+# ERRORS: comma-separated issue categories to trigger nonzero exit code
+compile TEX_FILEPATH ERRORS='*':
     #!/usr/bin/env sh
     set -uo pipefail
     # The working directory must be the same as the source file being compiled
     # for component path resolution to work.
     cd $(dirname {{TEX_FILEPATH}})
-    context --errors="*" --ansi --pipe --nostatistics $(basename {{TEX_FILEPATH}})
+    context --errors="{{ERRORS}}" --ansi --pipe --nostatistics $(basename {{TEX_FILEPATH}})
     COMPILED_STATUS=$?
     mv *.{tuc,pdf,log,tua} {{justfile_directory()}}/{{out_dir}}
     exit $COMPILED_STATUS
 
+# Fail compilation only on engine/TeX errors
+compile-lax TEX_FILEPATH: (compile TEX_FILEPATH 'none')
+
 # Remove all files in the output dir
 clean:
-    -rm {{justfile_directory()}}/{{out_dir}}/*.*
+    rm -f {{justfile_directory()}}/{{out_dir}}/*.*
 
 # Convert the referenced image to PNG and save as next figure no.
 nextfigure IMAGE_NAME:

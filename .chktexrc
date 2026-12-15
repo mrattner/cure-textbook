@@ -24,6 +24,7 @@ UserWarn {
 UserWarnRegex {
   (?!#Use! group! instead! of! bare! start)\\start[^A-Za-z]
   (?!#Use! group! instead! of! bare! stop)\\stop[^A-Za-z]
+  (?!#Empty! set! character! literal)\\⌀
 }
 HyphDash { 1 }
 WordDash { 3 }
