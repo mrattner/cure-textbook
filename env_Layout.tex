@@ -3,8 +3,6 @@
 \setupwhitespace[small]   % Paragraph spacing
 \setupindenting[yes,big,next]
 \setupinterlinespace[line=3.75ex] % More space for ruby annotations
-% Tighter leading for text that never carries ruby annotations. Values in ex
-% scale with the font size in effect where they are applied.
 \defineinterlinespace[Display][line=2.5ex] % chapter heads
 \defineinterlinespace[Caption][line=2.9ex] % float captions
 \setuppapersize[letter]
@@ -26,6 +24,47 @@
 
 \setupheadertexts{} % Reset
 \setupheadertexts[section] [pagenumber] [pagenumber] [chapter]
+
+%%%%% RUNNING RULES %%%%%
+% Rules separating the header/footer from the text block. They span the text
+% width and overhang into the outer margin, toward the marginal headings.
+\definemeasure[RunningRuleGap][2pt]        % space between header/footer area and rule
+\definemeasure[RunningRuleOverhang][1em]   % extension into the outer margin
+\definemeasure[RunningRuleThickness][.25pt]
+
+% Zero-width rule anchored at the inner edge of the text block: on odd
+% (right-hand) pages it extends rightward from the left edge, on even
+% (left-hand) pages leftward from the right edge.
+\define\RunningRuleBar{%
+  \color[base0]{\vrule
+    width  {\makeupwidth+\measure{RunningRuleOverhang}}
+    height \measure{RunningRuleThickness}
+    depth  0pt}}
+\define\RunningRule{%
+  \doifbothsides
+    {\rlap{\RunningRuleBar}}%
+    {\rlap{\RunningRuleBar}}%
+    {\llap{\RunningRuleBar}}}
+
+% Header: drawn as a background of the header text area so it disappears on
+% pages where header=high
+\define\HeaderRuleOverlay{%
+  \vbox to \overlayheight{%
+    \vss
+    \hpack to \overlaywidth{%
+      \doifbothsides{\RunningRule\hss}{\RunningRule\hss}{\hss\RunningRule}}%
+    % push the rule below the bottom edge of the header area
+    \kern-{\measure{RunningRuleGap}+\measure{RunningRuleThickness}}}}
+
+\defineoverlay[HeaderRule][\HeaderRuleOverlay]
+\setupbackgrounds[header][text][background=HeaderRule]
+
+% Footer: placed in the inner-side text slot so it appears only where included
+% in a footertext (ChapterFooter).
+% Raised from the footer baseline to just above the footer area, and smashed so
+% it doesn't affect the footer line's height.
+\define\FooterRule{%
+  \smash{\raise{\footerheight-\strutdp+\measure{RunningRuleGap}}\hbox{\RunningRule}}}
 
 \setupsectionblock[frontpart] [page=no]
 \setupsectionblock[bodypart]  [page=no]
