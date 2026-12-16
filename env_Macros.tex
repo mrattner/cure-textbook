@@ -90,6 +90,14 @@ interfaces.implement {
 % Halfwidth corner brackets
 \definedelimitedtext[HalfQ]     [left=\utfchar{0xFF62}, right=\utfchar{0xFF63}]
 
-\definereferenceformat[GlossaryTerm][type=title, style=\cap]
+% \cap shrinks everything, so \JPN text is set back to the size that was in use
+% just before the reference. Font sizes are applied with \glyphscale here, not
+% by switching to another font instance.
+\let\GlossaryTermJPN\JPN
+\define\GlossaryTermStyle{%
+  \edef\GlossaryTermScale{\the\glyphscale}%
+  \def\JPN##1{{\glyphscale\GlossaryTermScale\relax\resetcharactercasing\GlossaryTermJPN{##1}}}%
+  \cap}
+\definereferenceformat[GlossaryTerm][type=title, style=\GlossaryTermStyle]
 
 \stopenvironment
