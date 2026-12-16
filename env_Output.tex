@@ -1,0 +1,18 @@
+\startenvironment env_Output
+
+% Differences between the onscreen PDF (default) and the print-ready PDF
+% (context --mode=print). Load after env_Layout, which has the shared settings.
+\startmodeset
+  [print] {
+    % Fill up to an even number of pages
+    \setuppagenumbering[page=last]
+    % Start the body on a righthand page; any page inserted to do so is blank.
+    % NB: Applies at the end of the body as well as the start.
+    \setupsectionblock[bodypart][page={yes,header,footer,right}]
+  }
+  [default] {
+    \setuppagenumbering[page=no]
+  }
+\stopmodeset
+
+\stopenvironment

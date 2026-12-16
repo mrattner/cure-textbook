@@ -47,8 +47,11 @@
     {\llap{\RunningRuleBar}}}
 
 % Header: drawn as a background of the header text area so it disappears on
-% pages where header=high
+% pages where header=high. Blank pages have an empty header, but still draw its
+% background, so the rule is skipped explicitly there.
 \define\HeaderRuleOverlay{%
+  \doifnot{\namedlayoutelementparameter{header}{state}}{empty}{\HeaderRuleBox}}
+\define\HeaderRuleBox{%
   \vbox to \overlayheight{%
     \vss{}
     \hpack to \overlaywidth{%
@@ -57,6 +60,8 @@
     \kern-{\measure{RunningRuleGap}+\measure{RunningRuleThickness}}}}
 
 \defineoverlay[HeaderRule][\HeaderRuleOverlay]
+% Backgrounds are cached by default; re-evaluate the header state on every page
+\setupbackgrounds[state=repeat]
 \setupbackgrounds[header][text][background=HeaderRule]
 
 % Footer: placed in the inner-side text slot so it appears only where included
