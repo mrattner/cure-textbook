@@ -1,26 +1,70 @@
+# Must be a direct child of the project root for reference resolution to work
 out_dir := 'out'
 
-# MODE: Output mode to enable; also suffixes the output filenames
-# ERRORS: comma-separated issue categories to trigger a build failure
-[doc('Compile ConTeXt in the given mode')]
-compile TEX_FILEPATH MODE='' ERRORS='none':
-    #!/usr/bin/env sh
+# TEX_FILEPATH: relative to the invoking directory
+# MODE: output mode to enable; also suffixes the output filenames
+[doc('Compile ConTeXt in the given mode; fails only on engine errors')]
+compile TEX_FILEPATH MODE='': (_build TEX_FILEPATH MODE '')
+
+# ERRORS: comma-separated error log message patterns to trigger a failure
+[doc('Compile with an additional pass; reports and fails on more error types')]
+compile-checked TEX_FILEPATH MODE='' ERRORS='missing,setup errors': (_build TEX_FILEPATH MODE ERRORS)
+
+_build TEX_FILEPATH MODE ERRORS:
+    #!/usr/bin/env bash
     set -uo pipefail
-    # The working directory must be the same as the source file being compiled
-    # for component path resolution to work.
-    cd $(dirname {{TEX_FILEPATH}})
-    name=$(basename {{TEX_FILEPATH}} .tex)
-    mode='{{MODE}}'
-    context --errors="{{ERRORS}}" ${mode:+--mode="$mode"} --ansi --pipe --nostatistics "$name.tex"
-    COMPILED_STATUS=$?
-    # Can't use context's --result option for adding a suffix because it doesn't
-    # rename the files if the build fails.
-    for ext in tuc pdf log tua; do
-        if [ -f "$name.$ext" ]; then
-            mv "$name.$ext" "{{justfile_directory()}}/{{out_dir}}/$name${mode:+-$mode}.$ext"
-        fi
-    done
-    exit $COMPILED_STATUS
+    target={{quote(TEX_FILEPATH)}}
+    mode={{quote(MODE)}}
+    errors={{quote(ERRORS)}}
+    out={{quote(justfile_directory() / out_dir)}}
+    check_build={{quote(justfile_directory() / 'scripts/check_build.py')}}
+
+    target="${target%.tex}.tex"
+    cd {{quote(invocation_directory())}} || exit 1
+    if [ ! -f "$target" ]; then echo "File not found: $target" >&2; exit 1; fi
+    cd "$(dirname "$target")" || exit 1
+    name=$(basename "$target" .tex)
+    job="$name${mode:+-$mode}"
+
+    # Delete output from previous builds on the same target
+    mkdir -p "$out" || exit 1
+    rm -f "$out/$job".* "$out/$job-error.log"
+
+    # Manually name and link the output files, because ConTeXt's --result option
+    # doesn't apply to failed builds
+    ln -s "$PWD/$name.tex" "$out/$job.tex" || exit 1
+
+    run_context() {
+        context --runpath="$out" ${mode:+--mode="$mode"} --ansilog --nostatistics \
+            --directives=system.quitonerror=no "$@" "$out/$job.tex" 2>&1 | tee -a "$out/$job.stdout.log"
+        return "${PIPESTATUS[0]}"
+    }
+
+    run_context --errors=none
+    compiled_status=$?
+
+    # Check in a separate pass, after references are resolved
+    checked=
+    if [ "$compiled_status" -eq 0 ] && [ -n "$errors" ]; then
+        checked=yes
+        run_context --once --errors="$errors" \
+            --trackers=system.jobfiles,structures.referencing
+        compiled_status=$?
+    fi
+
+    # ConTeXt only strips ANSI color codes from the log of a successful run,
+    # so remove them manually
+    [ ! -f "$out/$job.log" ] || perl -pi -e 's/\e\[[0-9;]*m//g' "$out/$job.log"
+
+    if [ -n "$checked" ]; then
+        python3 "$check_build" "$out/$job.log" "$errors" 2>&1 \
+            | tee -a "$out/$job.stdout.log"
+        check_status=${PIPESTATUS[0]}
+        [ "$compiled_status" -ne 0 ] || compiled_status=$check_status
+    fi
+
+    rm -f "$out/$job.tex"
+    exit "$compiled_status"
 
 # Remove all files in the output dir
 clean:

@@ -22,16 +22,19 @@ Taking snapshots of PDF as PNG requires `pdftoppm`, included in the `poppler` to
 Repeatable shortcuts are defined as [Just](https://just.systems/) recipes for
 convenience.
 
-- ```just compile <file.tex>```
-  - Compile the given file to PDF and place all outputs in `out/` directory.
-    (The file can be one component, or the whole book.)
+- ```just compile <file.tex> [mode]```
+  - Compile the given file in the given build mode (`print` or default)
+    and place all outputs in `out/` directory. (The file can be one component,
+    or the whole book.) Fails only on engine errors.
+- ```just compile-checked <file.tex> [mode] [errors]```
+  - Make an extra build pass that fails on additional error categories.
 - ```just clean```
   - Delete all files in the `out/` directory.
 - ```just nextfigure <image-name>```
   - Convert the given image from WEBP to PNG and save as the next incremented
     figure number in the `media/` directory.
 - ```just snapshot <page> [region]```
-  - Take a snapshot of a page or page region from the rendered PDF
+  - Take a snapshot of a page or page region from the rendered PDF.
 
 ## Style conventions
 
