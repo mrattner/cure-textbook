@@ -4,7 +4,9 @@
 \definefontfamily[main][rm]     [LinguisticsPro]
 \definefallbackfamily[main][ss] [HiraginoKakuGothicInterface][preset=range:japanese]
 \definefontfamily[main][ss]     [AtkinsonHyperlegible]
-\definefontfamily[main][cg]    [iwonacondheavy]
+% Single-purpose fonts, outside the main typeface
+\definefontsynonym[ChapterNumber]  [name:iwonacondheavyregular][features=default]
+\definefontsynonym[ChapterOrnament][name:yujisyukuregular][features=default]
 
 % Enable for line breaking across CJK words
 \setscript[nihongo]
