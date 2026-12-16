@@ -9,10 +9,10 @@
 % Suppress line breaking between CJK characters in all headings
 \define\HeadTextBreakingSetup{%
   \setscript[latin]%
-  \tolerance 10000\relax} % 10000 = infinite badness: any stretch accepted
+  \tolerance10000\relax} % 10000 = infinite badness: any stretch accepted
 \define[1]\HeadTextBreaking{\HeadTextBreakingSetup#1}
 
-\setupheads
+\setupheads%
   [align={flushleft,nothyphenated},
    textcommand=\HeadTextBreaking]
 
@@ -63,7 +63,7 @@
      numbercommand=\ChapterNumStyle,
      distance=0pt, % Line up wrapped titles on lefthand pages
      textcommand=\ChapterTitleBesideOrnament,
-     after={\PlaceChapterOrnament
+     after={\PlaceChapterOrnament{}
             \blank[3*big]}]
 \stopsectionblockenvironment
 

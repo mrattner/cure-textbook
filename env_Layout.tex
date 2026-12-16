@@ -38,7 +38,7 @@
     height \measure{RunningRuleThickness}
     depth  0pt}}
 \define\RunningRule{%
-  \doifbothsides
+  \doifbothsides%
     {\rlap{\RunningRuleBar}}%
     {\rlap{\RunningRuleBar}}%
     {\llap{\RunningRuleBar}}}
@@ -46,7 +46,7 @@
 % Header: drawn as a background of the header text area so it disappears when header=high
 \define\HeaderRuleOverlay{%
   \vbox to \overlayheight{%
-    \vss
+    \vss{}
     \hpack to \overlaywidth{%
       \doifbothsides{\RunningRule\hss}{\RunningRule\hss}{\hss\RunningRule}}%
     % push the rule below the bottom edge of the header area
