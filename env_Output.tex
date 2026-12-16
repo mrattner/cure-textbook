@@ -1,0 +1,16 @@
+\startenvironment env_Output
+
+% Compile for onscreen PDF (default), or print-ready PDF (context --mode=print)
+\startmodeset
+  [print] {
+    % Fill up to an even number of pages
+    \setuppagenumbering[page=last]
+    % Start and end the body on a righthand page
+    \setupsectionblock[bodypart][page={yes,header,footer,right}]
+  }
+  [default] {
+    \setuppagenumbering[page=no]
+  }
+\stopmodeset
+
+\stopenvironment

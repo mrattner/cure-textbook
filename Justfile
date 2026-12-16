@@ -1,23 +1,26 @@
 out_dir := 'out'
 
-# ERRORS: comma-separated issue categories (missing references, missing
-# figures, ...) that make the run fail; '*' matches all, 'none' matches none.
-# Compile ConTeXt to PDF
-# ERRORS: comma-separated issue categories to trigger nonzero exit code
-compile TEX_FILEPATH ERRORS='*':
+# MODE: Output mode to enable; also suffixes the output filenames
+# ERRORS: comma-separated issue categories to trigger a build failure
+[doc('Compile ConTeXt in the given mode')]
+compile TEX_FILEPATH MODE='' ERRORS='none':
     #!/usr/bin/env sh
     set -uo pipefail
     # The working directory must be the same as the source file being compiled
     # for component path resolution to work.
     cd $(dirname {{TEX_FILEPATH}})
-    context --errors="{{ERRORS}}" --ansi --pipe --nostatistics $(basename {{TEX_FILEPATH}})
+    name=$(basename {{TEX_FILEPATH}} .tex)
+    mode='{{MODE}}'
+    context --errors="{{ERRORS}}" ${mode:+--mode="$mode"} --ansi --pipe --nostatistics "$name.tex"
     COMPILED_STATUS=$?
-    mv *.{tuc,pdf,log,tua} {{justfile_directory()}}/{{out_dir}}
+    # Can't use context's --result option for adding a suffix because it doesn't
+    # rename the files if the build fails.
+    for ext in tuc pdf log tua; do
+        if [ -f "$name.$ext" ]; then
+            mv "$name.$ext" "{{justfile_directory()}}/{{out_dir}}/$name${mode:+-$mode}.$ext"
+        fi
+    done
     exit $COMPILED_STATUS
-
-# Missing references, figures, etc. are still listed under "possible issues".
-# Compile ConTeXt to PDF; fail only on engine (TeX/Lua) errors
-compile-lax TEX_FILEPATH: (compile TEX_FILEPATH 'none')
 
 # Remove all files in the output dir
 clean:
@@ -42,8 +45,8 @@ nextfigure IMAGE_NAME:
     dwebp docs/media/{{IMAGE_NAME}}.webp -o media/$nextfig
     mv docs/media/{{IMAGE_NAME}}.webp {{justfile_directory()}}
 
-# Render one page or region of the compiled PDF to PNG
 # REGION: full | top | bottom | left | right | tl | tr | bl | br
+[doc('Render one page or region of the compiled PDF to PNG')]
 snapshot PAGE REGION='full' TAG='' PDF=(out_dir / 'product.pdf'):
     #!/usr/bin/env sh
     set -euo pipefail

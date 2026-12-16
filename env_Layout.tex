@@ -45,6 +45,8 @@
 
 % Header: drawn as a background of the header text area so it disappears when header=high
 \define\HeaderRuleOverlay{%
+  \doifnot{\namedlayoutelementparameter{header}{state}}{empty}{\HeaderRuleBox}}
+\define\HeaderRuleBox{%
   \vbox to \overlayheight{%
     \vss{}
     \hpack to \overlaywidth{%
@@ -53,6 +55,8 @@
     \kern-{\measure{RunningRuleGap}+\measure{RunningRuleThickness}}}}
 
 \defineoverlay[HeaderRule][\HeaderRuleOverlay]
+% Backgrounds are cached by default; re-evaluate the header state on every page
+\setupbackgrounds[state=repeat]
 \setupbackgrounds[header][text][background=HeaderRule]
 
 % placed in the inner-side text slot so it appears only in \ChapterFooter, and
