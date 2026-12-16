@@ -71,7 +71,7 @@
 \define[2]\AltChapterHeadStyle{
   \vbox{
     \hbox{\startframed[frame=off,strut=no,foregroundcolor=violet,]
-      \cgd\cap{#1}
+      {#1}
     \stopframed}
     \nointerlineskip{}
     \hbox{\startframed
@@ -91,7 +91,7 @@
     [command=\AltChapterHeadStyle,
      textstyle=\ssd,
      textcolor=base02,
-     numberstyle=\cgd,]
+     numberstyle=\ChapterLabelFont,]
 \stopsetups
 
 \startsectionblockenvironment[frontpart]
