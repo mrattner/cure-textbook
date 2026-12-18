@@ -100,4 +100,15 @@ interfaces.implement {
   \cap}
 \definereferenceformat[GlossaryTerm][type=title, style=\GlossaryTermStyle]
 
+% Glossary
+\definedescription[TermEntry]
+  [alternative=hanging,
+   width=fit,
+   margin=2.0em,
+   distance=0.0em,
+   before={\blank\interlinepenalty\plustenthousand},]
+\definestartstop[TermList]
+  [before={\setupalign[height]},
+   after={\page\setupalign[bottom]},]
+
 \stopenvironment

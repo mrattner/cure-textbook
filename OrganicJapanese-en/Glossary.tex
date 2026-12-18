@@ -1,12 +1,6 @@
 \environment env_ConfigGlobal
 \environment env_Config
 
-\definedescription[TermEntry] [
-  alternative=hanging,
-  width=fit,
-  margin=2.0em,
-  distance=0.0em,]
-
 \startcomponent Glossary
 \startchapter[title={Glossary}]
 
@@ -16,6 +10,7 @@ As well as terms mentioned in Cure Dolly's lessons, this list includes terms tha
 \stopEditorsNote
 \stopnarrow
 
+\startTermList
 \TermEntry{ateji \JPN{当て字}} \quote{assigned characters}: Kanji used for spelling a word phonetically without regard to the characters' meanings; or vice versa, a spelling chosen for the kanji's meanings regardless of their readings.
 
 \TermEntry[term:bushu]{bushu \JPN{部首}}\quote{group neck}: The principal radical of a kanji. Every kanji has only one bushu; this may be the entire character for radicals that themselves are kanji. Print dictionaries and electronic input systems, both Chinese and Japanese, sort characters by their chief radical and stroke count. This arrangement allows one to easily look up a character or compound without having to know its pronunciation.
@@ -80,5 +75,6 @@ As well as terms mentioned in Cure Dolly's lessons, this list includes terms tha
 
 \TermEntry[term:tenten]{ten-ten \JPN{点々}} \quote{dot-dot}: Abbreviated name for \GlossaryTerm[term:dakuten].
 
+\stopTermList
 \stopchapter
 \stopcomponent
