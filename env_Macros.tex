@@ -17,7 +17,9 @@
    distance=0.5em,]
 
 % Shortcut for temporary language switch inline with main text.
-\define[1]\JPN{{\language[ja]#1}}
+% Overrideable: Line-breaking and inter-character glue for CJK words
+\def\JPNScript{nihongo}
+\define[1]\JPN{{\language[ja]\setscript[\JPNScript]#1}}
 
 % An inline unbreakable horizontal box
 \define[1]\Nobreak{\groupedcommand{\dontleavehmode\hbox{#1}}}

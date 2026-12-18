@@ -8,7 +8,7 @@
 
 % Suppress line breaking between CJK characters in all headings
 \define\HeadTextBreakingSetup{%
-  \setscript[latin]%
+  \def\JPNScript{latin}%
   \tolerance10000\relax} % 10000 = infinite badness: any stretch accepted
 \define[1]\HeadTextBreaking{\HeadTextBreakingSetup#1}
 
