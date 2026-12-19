@@ -9,6 +9,25 @@
    inbetween={\blank[medium]},
    indentnext=no,]
 
+% Language examples set apart for study; never splits across pages.
+\defineframedtext[Specimen]
+  [framecolor=violet,
+   rulethickness=.5pt,
+   corner=round,
+   radius=.5em,]
+% Examples are wider than other specimens
+\definemeasure[ExampleLabel][1.75em]
+\defineframedtext[WorksheetExample][Specimen]
+  [width=\hsize,
+   inner={\advance\leftskip\measure{ExampleLabel}}]
+\define[1]\ExampleLabel{%
+  \dontleavehmode
+  \llap{\hbox to \measure{ExampleLabel}{\ss\bf\color[violet]{#1}\hss}}}
+\define\ExampleQ{\ExampleLabel{Q:}}
+\define\ExampleA{\ExampleLabel{A:}}
+% semantic marker only; indent comes from \leftskip set above
+\define\ExampleContinuation{\dontleavehmode}
+
 % broad: ragged margin takes all the stretch, none goes between CJK characters
 \def\VocabAlign{flushleft,broad}
 \defineitemgroup[VocabularyList]
@@ -79,12 +98,12 @@ interfaces.implement {
 % Japanese punctuation for a fill-in-the-blank stand-in word.
 \define\Whatev{\Nobreak{\bigcirc{}\bigcirc{}}}
 
-% % Custom macro for inserting a glossed example sentence.
-\define[2]\Gloss{
-  \startframedtext\JPN{#1}\crlf
+% A glossed example sentence: Japanese line, then English translation.
+\define[2]\Gloss{%
+  \startSpecimen
+    \JPN{#1}\crlf
     \quote{#2}
-  \stopframedtext
-}
+  \stopSpecimen}
 
 % A side comment by Dolly-sensei; more relevant to the main text than a footnote.
 \definetextbackground[Aside]
