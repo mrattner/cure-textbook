@@ -112,8 +112,9 @@
   [sectionsegments=chapter,
    command=\ExercisesHeadStyle,
    textcolor=base02,
-   page=yes,
-   header=high,
-   footer=ChapterFooter,]
+   % Continue the lesson's last page if at least this many lines are left
+   before={\blank[2*big]\testpage[20]},
+   % Drop a trailing \blank, else the page shrinks its other gaps to fit it
+   aftersection={\blank[back]},]
 
 \stopenvironment

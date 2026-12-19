@@ -8,13 +8,42 @@
   [before={\blank[none]},
    inbetween={\blank[medium]},
    indentnext=no,]
-\defineitemgroup[Vocabulary]
-\setupitemgroup[Vocabulary]
+
+% broad: ragged margin takes all the stretch, none goes between CJK characters
+\def\VocabAlign{flushleft,broad}
+\defineitemgroup[VocabularyList]
+\setupitemgroup[VocabularyList]
   [each]
   [nowhite,after]
-  [symbol=5,
-   symalign=flushright,
-   distance=0.5em,]
+  [symbol=none,
+   distance=0pt,
+   columndistance=1.5em,
+   align={\VocabAlign},
+   command={\hskip-\leftskip},]
+
+\newbox\VocabBox
+\tolerant\protected\def\startVocabulary[#1]{%
+  \endgraf
+  \setbox\VocabBox\vbox\bgroup
+    \forgetparindent
+    \doifelse{#1}{one}
+      {\startVocabularyList}
+      {% the columns reset the list's own align
+       \setupmixedcolumns[itemgroupcolumns][align={\VocabAlign}]%
+       \startVocabularyList[columns,two]}}
+\protected\def\stopVocabulary{%
+    \stopVocabularyList
+    \unskip\unskip\unpenalty
+  \egroup
+  % kern sets the first row one \baselineskip below the preceding line
+  \kern\dimexpr\baselineskip-\prevdepth-\strutht\relax
+  \nointerlineskip
+  \box\VocabBox
+  \blank}
+
+\define[3]\VocabEntry{%
+  {\ss\bf\color[base01]{#1}}\enspace\JPN{#2}\space#3}
+\define[1]\VocabNote{\unskip\space{\it\color[base00]{#1}}}
 
 % Shortcut for temporary language switch inline with main text.
 % Overrideable: Line-breaking and inter-character glue for CJK words
