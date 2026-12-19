@@ -1,5 +1,11 @@
 \startenvironment env_Macros
 
+% Emphasis
+\definehighlight[Strong][style=\bf]
+% Object references, foreign words, titles of works
+% (can't be a highlight because \definehighlight removes italic correction)
+\define[1]\Ital{{\em#1}}
+
 % Shortcut for temporary language switch inline with main text.
 % Overrideable: Line-breaking and inter-character glue for CJK words
 \def\JPNScript{nihongo}
