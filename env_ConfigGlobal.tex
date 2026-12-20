@@ -1,13 +1,23 @@
 \startenvironment env_ConfigGlobal
+
+  %%%%% FOUNDATIONS %%%%%
+  \usecolors[solarized]
   % Labels other than the builtin "Content", "Figure", etc.
   \definelabelclass[CustomLabel]
-
   \environment env_Fonts
-  \environment env_Layout
-  \environment env_Output
+
+  %%%%% PAGE %%%%%
+  \environment env_Layout     % <- env_Fonts <-
+  \environment env_Output     % <- env_Layout <-
+
+  %%%%% SHARED ELEMENTS %%%%%
   \environment env_Defaults
   \environment env_Macros
-  \environment env_Headings
+  \environment env_Headings   % -> env_ChapterHead ->
   \environment env_Tables
+
+  %%%%% FEATURES %%%%%
   \environment env_VerbStemCharts
+  \environment env_Exercises
+
 \stopenvironment
