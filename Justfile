@@ -1,5 +1,6 @@
 # Must be a direct child of the project root for reference resolution to work
 out_dir := 'out'
+png_dir := out_dir / 'png'
 
 # TEX_FILEPATH: relative to the invoking directory
 # MODE: output mode to enable; also suffixes the output filenames
@@ -10,21 +11,19 @@ compile TEX_FILEPATH MODE='': (_build TEX_FILEPATH MODE '')
 [doc('Compile with an additional pass; reports and fails on more error types')]
 compile-checked TEX_FILEPATH MODE='' ERRORS='missing,setup errors': (_build TEX_FILEPATH MODE ERRORS)
 
-_build TEX_FILEPATH MODE ERRORS:
+# The $ exports the arguments as environment variables, so they need no quote()
+_build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
     #!/usr/bin/env bash
     set -uo pipefail
-    target={{quote(TEX_FILEPATH)}}
-    mode={{quote(MODE)}}
-    errors={{quote(ERRORS)}}
     out={{quote(justfile_directory() / out_dir)}}
-    check_build={{quote(justfile_directory() / 'scripts/check_build.py')}}
+    scripts={{quote(justfile_directory() / 'scripts')}}
 
-    target="${target%.tex}.tex"
+    target="${TEX_FILEPATH%.tex}.tex"
     cd {{quote(invocation_directory())}} || exit 1
     if [ ! -f "$target" ]; then echo "File not found: $target" >&2; exit 1; fi
     cd "$(dirname "$target")" || exit 1
     name=$(basename "$target" .tex)
-    job="$name${mode:+-$mode}"
+    job="$name${BUILD_MODE:+-$BUILD_MODE}"
 
     # Delete output from previous builds on the same target
     mkdir -p "$out" || exit 1
@@ -36,7 +35,7 @@ _build TEX_FILEPATH MODE ERRORS:
     ln -s "$PWD/$name.tex" "$out/$job.tex" || exit 1
 
     run_context() {
-        context --runpath="$out" ${mode:+--mode="$mode"} --ansilog --nostatistics \
+        context --runpath="$out" ${BUILD_MODE:+--mode="$BUILD_MODE"} --ansilog --nostatistics \
             --directives=system.quitonerror=no "$@" "$out/$job.tex" 2>&1 | tee -a "$out/$job.stdout.log"
         return "${PIPESTATUS[0]}"
     }
@@ -46,9 +45,9 @@ _build TEX_FILEPATH MODE ERRORS:
 
     # Check in a separate pass, after references are resolved
     checked=
-    if [ "$compiled_status" -eq 0 ] && [ -n "$errors" ]; then
+    if [ "$compiled_status" -eq 0 ] && [ -n "$BUILD_ERRORS" ]; then
         checked=yes
-        run_context --once --errors="$errors" \
+        run_context --once --errors="$BUILD_ERRORS" \
             --trackers=system.jobfiles,structures.referencing
         compiled_status=$?
     fi
@@ -58,11 +57,15 @@ _build TEX_FILEPATH MODE ERRORS:
     [ ! -f "$out/$job.log" ] || perl -pi -e 's/\e\[[0-9;]*m//g' "$out/$job.log"
 
     if [ -n "$checked" ]; then
-        python3 "$check_build" "$out/$job.log" "$errors" 2>&1 \
+        python3 "$scripts/check_build.py" "$out/$job.log" "$BUILD_ERRORS" 2>&1 \
             | tee -a "$out/$job.stdout.log"
         check_status=${PIPESTATUS[0]}
         [ "$compiled_status" -ne 0 ] || compiled_status=$check_status
     fi
+
+    # Comes last, so that the end of the output is enough to judge the build
+    python3 "$scripts/build_summary.py" "$out/$job.log" "$out/$job.pdf" "$compiled_status" 2>&1 \
+        | tee -a "$out/$job.stdout.log"
 
     rm -f "$out/$job.tex"
     exit "$compiled_status"
@@ -97,10 +100,19 @@ nextfigure IMAGE_NAME:
 
 # REGION: full | top | bottom | left | right | tl | tr | bl | br
 [doc('Render one page or region of the compiled PDF to PNG')]
-snapshot PAGE REGION='full' TAG='' PDF=(out_dir / 'product.pdf'):
+snapshot $PAGE $REGION='full' $TAG='' $PDF=(out_dir / 'product.pdf'):
     #!/usr/bin/env sh
     set -euo pipefail
-    case "{{REGION}}" in
+    # Check the arguments, so that this recipe is safe to run unattended. Don't insert
+    # them with double braces: that would let the shell run their contents.
+    case "$PAGE" in
+        ''|*[!0-9]*) echo "PAGE must be a number, not '$PAGE'" >&2; exit 1 ;;
+    esac
+    case "$TAG" in
+        *[!A-Za-z0-9._-]*) echo "TAG can only contain letters, digits and . _ -" >&2; exit 1 ;;
+    esac
+    if [ ! -f "$PDF" ]; then echo "File not found: $PDF" >&2; exit 1; fi
+    case "$REGION" in
         full)   fx=0;   fy=0;   fw=1;   fh=1   ;;
         top)    fx=0;   fy=0;   fw=1;   fh=0.5 ;;
         bottom) fx=0;   fy=0.5; fw=1;   fh=0.5 ;;
@@ -110,11 +122,11 @@ snapshot PAGE REGION='full' TAG='' PDF=(out_dir / 'product.pdf'):
         tr)     fx=0.5; fy=0;   fw=0.5; fh=0.5 ;;
         bl)     fx=0;   fy=0.5; fw=0.5; fh=0.5 ;;
         br)     fx=0.5; fy=0.5; fw=0.5; fh=0.5 ;;
-        *) echo "Unknown region '{{REGION}}'" >&2; exit 1 ;;
+        *) echo "Unknown region '$REGION'" >&2; exit 1 ;;
     esac
     # Page size in pt for this specific page
-    size=$(pdfinfo -f {{PAGE}} -l {{PAGE}} "{{PDF}}" | awk '/^Page.*size:/ {print $4, $6; exit}')
-    if [ -z "$size" ]; then echo "Page {{PAGE}} not found in {{PDF}}" >&2; exit 1; fi
+    size=$(pdfinfo -f "$PAGE" -l "$PAGE" "$PDF" | awk '/^Page.*size:/ {print $4, $6; exit}')
+    if [ -z "$size" ]; then echo "Page $PAGE not found in $PDF" >&2; exit 1; fi
     set -- $(echo "$size $fx $fy $fw $fh" | awk '{
         rw = $1 * $5; rh = $2 * $6
         long = (rw > rh) ? rw : rh
@@ -123,12 +135,11 @@ snapshot PAGE REGION='full' TAG='' PDF=(out_dir / 'product.pdf'):
         printf "%d %d %d %d %d\n", dpi, $1*$3*s, $2*$4*s, rw*s, rh*s
     }')
     dpi=$1; x=$2; y=$3; w=$4; h=$5
-    mkdir -p {{out_dir}}/png
-    name="p{{PAGE}}-{{REGION}}"
-    [ -n "{{TAG}}" ] && name="$name-{{TAG}}"
-    pdftoppm -f {{PAGE}} -l {{PAGE}} -r "$dpi" -x "$x" -y "$y" -W "$w" -H "$h" \
-        -png -singlefile "{{PDF}}" "{{out_dir}}/png/$name"
-    echo "{{out_dir}}/png/$name.png (${w}x${h} px @ ${dpi} dpi)"
+    mkdir -p "{{png_dir}}"
+    png="{{png_dir}}/p$PAGE-$REGION${TAG:+-$TAG}"
+    pdftoppm -f "$PAGE" -l "$PAGE" -r "$dpi" -x "$x" -y "$y" -W "$w" -H "$h" \
+        -png -singlefile "$PDF" "$png"
+    echo "$png.png (${w}x${h} px @ ${dpi} dpi)"
 
 # Run the MetaTeX checker and the ChkTeX linter
 check:

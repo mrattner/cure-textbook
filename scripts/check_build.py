@@ -120,9 +120,13 @@ def other_messages(lines):
     return list(messages)
 
 
-def main(logfile, errors):
+def read_log(logfile):
     text = Path(logfile).read_text(encoding='utf-8', errors='replace')
-    lines = [line.rstrip() for line in COLOR.sub('', text).splitlines()]
+    return [line.rstrip() for line in COLOR.sub('', text).splitlines()]
+
+
+def main(logfile, errors):
+    lines = read_log(logfile)
     wanted = [e.strip() for e in errors.split(',') if e.strip()]
     problems = {
         'setup errors': setup_errors(lines),
