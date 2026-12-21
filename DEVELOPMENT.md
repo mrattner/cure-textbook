@@ -6,21 +6,28 @@ up months later.
 ## Tools
 
 The TeX macro framework used in this project is [ConTeXt](https://wiki.contextgarden.net/).
-The `context` executable is needed to compile the book from the source files.
+The `context` executable is needed to compile the book from the source files. The
+book needs ConTeXt LMTX, as installed by the [standalone installer](https://wiki.contextgarden.net/Installation),
+and was last built with version 2026.12.16.
+
+- ConTeXt macro code is checked with the built-in checker as well as with [ChkTeX](https://www.nongnu.org/chktex/),
+  but these are both quite limited in what errors they're able to detect, and ChkTeX can give a lot of false positives.
 
 Conversion of the documents from Markdown to ConTeXt was done via [Pandoc](https://pandoc.org/)
 using the `scripts/convert.sh` script. Other one-off bulk transformations are
 also preserved in the `scripts` directory.
 
 Conversion of `.webp` images to PNG requires the `dwebp` executable, included in
-the `webp` utilities package.
+the `webp` utilities package from [Google Developers](https://developers.google.com/speed/webp/docs/dwebp).
 
-Taking snapshots of PDF as PNG requires `pdftoppm`, included in the `poppler` toolkit.
+Taking snapshots of PDF as PNG requires `pdftoppm`, included in the [`poppler`](https://poppler.freedesktop.org/) toolkit.
+
+The EPUB build has additional tool requirements described below.
 
 ## Workflow tasks
 
 Repeatable shortcuts are defined as [Just](https://just.systems/) recipes for
-convenience.
+convenience. Requires a POSIX shell.
 
 - ```just compile <file.tex> [mode]```
   - Compile the given file in the given build mode (`print`, `epub`, or default)

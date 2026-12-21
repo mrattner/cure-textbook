@@ -15,8 +15,8 @@ import sys
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-# ConTeXt leaves color codes in the log when its own --errors check fails
-COLOR = re.compile(r'\x1b\[[0-9;]*m')
+from .decolor import COLOR
+
 OPENED = re.compile(r"^open source +> .*?name '(.+)'$")
 OVERFULL = re.compile(r'^pack quality +> (overfull .*)')
 FONT = re.compile(
@@ -121,6 +121,7 @@ def other_messages(lines):
 
 
 def read_log(logfile):
+    # Also strips colors, in case the log didn't go through decolor
     text = Path(logfile).read_text(encoding='utf-8', errors='replace')
     return [line.rstrip() for line in COLOR.sub('', text).splitlines()]
 

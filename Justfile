@@ -11,10 +11,9 @@ compile TEX_FILEPATH MODE='': (_build TEX_FILEPATH MODE '')
 [doc('Compile with an additional pass; reports and fails on more error types')]
 compile-checked TEX_FILEPATH MODE='' ERRORS='missing,setup errors': (_build TEX_FILEPATH MODE ERRORS)
 
-# The $ exports the arguments as environment variables, so they need no quote()
 _build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
-    #!/usr/bin/env bash
-    set -uo pipefail
+    #!/usr/bin/env sh
+    set -u
     root={{quote(justfile_directory())}}
     out="$root"/{{quote(out_dir)}}
 
@@ -34,10 +33,16 @@ _build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
     # doesn't apply to failed builds
     ln -s "$PWD/$name.tex" "$out/$job.tex" || exit 1
 
+    # Run a command, add its output to stdout.log, and return the command's status.
+    # A pipe returns the status of its last command, tee, so save it in a file
+    logged() {
+        { "$@" 2>&1; echo $? > "$out/$job.status"; } | tee -a "$out/$job.stdout.log"
+        return "$(cat "$out/$job.status" 2>/dev/null || echo 1)"
+    }
+
     run_context() {
-        context --runpath="$out" ${BUILD_MODE:+--mode="$BUILD_MODE"} --ansilog --nostatistics \
-            --directives=system.quitonerror=no "$@" "$out/$job.tex" 2>&1 | tee -a "$out/$job.stdout.log"
-        return "${PIPESTATUS[0]}"
+        logged context --runpath="$out" ${BUILD_MODE:+--mode="$BUILD_MODE"} --ansilog \
+            --nostatistics --directives=system.quitonerror=no "$@" "$out/$job.tex"
     }
 
     run_context --errors=none
@@ -52,28 +57,25 @@ _build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
         compiled_status=$?
     fi
 
-    # ConTeXt only strips ANSI color codes from the log of a successful run,
-    # so remove them manually
-    [ ! -f "$out/$job.log" ] || perl -pi -e 's/\e\[[0-9;]*m//g' "$out/$job.log"
-
     # Python finds the build_log modules from the project root
     cd "$root" || exit 1
 
+    # ConTeXt only strips ANSI color codes from the log of a successful run,
+    # so remove them manually: the log is plain text, unlike stdout.log
+    [ ! -f "$out/$job.log" ] || python3 -m build_log.decolor "$out/$job.log"
+
     if [ -n "$checked" ]; then
-        python3 -m build_log.check "$out/$job.log" "$BUILD_ERRORS" 2>&1 \
-            | tee -a "$out/$job.stdout.log"
-        check_status=${PIPESTATUS[0]}
+        logged python3 -m build_log.check "$out/$job.log" "$BUILD_ERRORS"
+        check_status=$?
         [ "$compiled_status" -ne 0 ] || compiled_status=$check_status
     fi
 
     # Comes last, so that the end of the output is enough to judge the build
-    python3 -m build_log.summary "$out/$job.log" "$out/$job.pdf" "$compiled_status" 2>&1 \
-        | tee -a "$out/$job.stdout.log"
+    logged python3 -m build_log.summary "$out/$job.log" "$out/$job.pdf" "$compiled_status"
 
-    rm -f "$out/$job.tex"
+    rm -f "$out/$job.tex" "$out/$job.status"
     exit "$compiled_status"
 
-# TEX_FILEPATH: product file, in the same directory as its epub.yaml
 [doc('Build the EPUB edition')]
 epub TEX_FILEPATH: (compile TEX_FILEPATH 'epub')
 
@@ -82,12 +84,13 @@ clean:
     rm -f {{justfile_directory()}}/{{out_dir}}/*.*
     rm -rf {{justfile_directory()}}/{{out_dir}}/*-export
 
-# Convert the referenced image to PNG and save as next figure no.
-nextfigure IMAGE_NAME:
+# Convert the referenced image to PNG and save as next figure no., then move the original
+nextfigure $IMAGE_NAME:
     #!/usr/bin/env sh
-    set -euo pipefail
+    set -eu
     # Find name of highest existing figure no.
     last=$(ls media/figure*.png | sort | tail -n1)
+    if [ -z "$last" ]; then echo "No figure*.png files in media/" >&2; exit 1; fi
     # Extract everything after 'figure'
     num=${last##*figure}
     # Strip the suffix '.png'
@@ -98,14 +101,14 @@ nextfigure IMAGE_NAME:
     num=$((num + 1))
     # Re-pad to 4 digits
     nextfig=$(printf "figure%04d.png" "$num")
-    dwebp docs/media/{{IMAGE_NAME}}.webp -o media/$nextfig
-    mv docs/media/{{IMAGE_NAME}}.webp {{justfile_directory()}}
+    dwebp "docs/media/$IMAGE_NAME.webp" -o "media/$nextfig"
+    mv "docs/media/$IMAGE_NAME.webp" {{quote(justfile_directory())}}
 
 # REGION: full | top | bottom | left | right | tl | tr | bl | br
 [doc('Render one page or region of the compiled PDF to PNG')]
 snapshot $PAGE $REGION='full' $TAG='' $PDF=(out_dir / 'product.pdf'):
     #!/usr/bin/env sh
-    set -euo pipefail
+    set -eu
     # Check the arguments, so that this recipe is safe to run unattended. Don't insert
     # them with double braces: that would let the shell run their contents.
     case "$PAGE" in
