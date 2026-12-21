@@ -27,7 +27,8 @@ convenience.
     and place all outputs in `out/` directory. (The file can be one component,
     or the whole book.) Fails only on engine errors.
 - ```just compile-checked <file.tex> [mode] [errors]```
-  - Make an extra build pass that fails on additional error categories.
+  - Make an extra build pass that fails on additional error categories. The checks
+    and the summary are Python modules in `build_log/`.
 - ```just epub [file.tex]```
   - Build and package the EPUB edition as `out/product-epub.epub`.
 - ```just clean```

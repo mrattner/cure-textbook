@@ -1,6 +1,6 @@
 """Report build problems that ConTeXt's own --errors option doesn't cover.
 
-Usage: check_build.py LOGFILE ERRORS
+Usage, from the project root: python3 -m build_log.check LOGFILE ERRORS
 
 Prints all problems found, but only exits with status 1 if some are in the ERRORS
 categories. As with --errors, this is a comma-separated list in which each entry

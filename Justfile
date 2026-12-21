@@ -15,8 +15,8 @@ compile-checked TEX_FILEPATH MODE='' ERRORS='missing,setup errors': (_build TEX_
 _build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
     #!/usr/bin/env bash
     set -uo pipefail
-    out={{quote(justfile_directory() / out_dir)}}
-    scripts={{quote(justfile_directory() / 'scripts')}}
+    root={{quote(justfile_directory())}}
+    out="$root"/{{quote(out_dir)}}
 
     target="${TEX_FILEPATH%.tex}.tex"
     cd {{quote(invocation_directory())}} || exit 1
@@ -56,15 +56,18 @@ _build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
     # so remove them manually
     [ ! -f "$out/$job.log" ] || perl -pi -e 's/\e\[[0-9;]*m//g' "$out/$job.log"
 
+    # Python finds the build_log modules from the project root
+    cd "$root" || exit 1
+
     if [ -n "$checked" ]; then
-        python3 "$scripts/check_build.py" "$out/$job.log" "$BUILD_ERRORS" 2>&1 \
+        python3 -m build_log.check "$out/$job.log" "$BUILD_ERRORS" 2>&1 \
             | tee -a "$out/$job.stdout.log"
         check_status=${PIPESTATUS[0]}
         [ "$compiled_status" -ne 0 ] || compiled_status=$check_status
     fi
 
     # Comes last, so that the end of the output is enough to judge the build
-    python3 "$scripts/build_summary.py" "$out/$job.log" "$out/$job.pdf" "$compiled_status" 2>&1 \
+    python3 -m build_log.summary "$out/$job.log" "$out/$job.pdf" "$compiled_status" 2>&1 \
         | tee -a "$out/$job.stdout.log"
 
     rm -f "$out/$job.tex"

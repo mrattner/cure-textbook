@@ -1,6 +1,6 @@
 """Summarize a ConTeXt build in a few lines.
 
-Usage: build_summary.py LOGFILE PDF STATUS
+Usage, from the project root: python3 -m build_log.summary LOGFILE PDF STATUS
 
 STATUS is the exit status of the build. It is only reported: this script always exits
 with status 0, so that it can't change the result of a build.
@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from check_build import OVERFULL, matches, read_log
+from .check import OVERFULL, matches, read_log
 
 ENGINE_ERROR = re.compile(r"""^(
     (?:tex|lua|mp)\ error\ +>\ .*
