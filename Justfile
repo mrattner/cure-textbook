@@ -2,6 +2,14 @@
 out_dir := 'out'
 png_dir := out_dir / 'png'
 
+# Add the project's fonts to ConTeXt's font database
+fonts:
+    #!/usr/bin/env sh
+    set -eu
+    # Keep the system font folders that OSFONTDIR lists already
+    system=$(env -u OSFONTDIR mtxrun --expand-var OSFONTDIR)
+    OSFONTDIR={{quote(justfile_directory() / 'fonts')}}"//;$system" mtxrun --script fonts --reload
+
 # TEX_FILEPATH: relative to the invoking directory
 # MODE: output mode to enable; also suffixes the output filenames
 [doc('Compile ConTeXt in the given mode; fails only on engine errors')]

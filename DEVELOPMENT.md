@@ -29,6 +29,10 @@ The EPUB build has additional tool requirements described below.
 Repeatable shortcuts are defined as [Just](https://just.systems/) recipes for
 convenience. Requires a POSIX shell.
 
+- ```just fonts```
+  - Refresh ConTeXt's font database, with the project's `fonts/` directory as `OSFONTDIR`.
+    NB: fonts with the same name in your ConTeXt installation's `texmf-fonts` directory
+    will take precedence.
 - ```just compile <file.tex> [mode]```
   - Compile the given file in the given build mode (`print`, `epub`, or default)
     and place all outputs in `out/` directory. (The file can be one component,
