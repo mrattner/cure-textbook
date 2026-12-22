@@ -38,6 +38,20 @@
 \definehighlight[Ital][style=\em]
 \definehighlight[jpn] [language=ja]
 \define[1]\JPN{\jpn{#1}}
+% \ReadAs exports exactly two elements in readas: the shown text, then the spoken one
+\definehighlight[readas]
+\definehighlight[shown]
+\definehighlight[spoken]
+\definehighlight[spokenja]
+\tolerant\protected\def\ReadAs[#1]#:#2#3{%
+  \doifelse{#1}{main}
+    {\readas{\shown{#2}\spoken{#3}}}
+    {\readas{\JPN{#2}\spokenja{#3}}}}
+\protected\def\ReadAlso#1#2{\JPN{#1}\spoken{#2}}
+% Separate the punctuation around it into its own structural elements
+\definehighlight[omittedword]
+\protected\def\OmittedWord#1{%
+  \omittedword{\shown{(\emptyset{}}#1\shown{)}\spoken{\CustomLabeltext{omittedword}#1}}}
 
 % Base and annotation stay in one piece, with | between annotations of single characters
 \definehighlight[rubygroup]

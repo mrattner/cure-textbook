@@ -33,8 +33,26 @@ scripts.installdataset {
 \def\JPNScript{nihongo}
 \define[1]\JPN{{\language[ja]\setscript[\JPNScript]#1}}
 
-% An inline unbreakable horizontal box
-\define[1]\Nobreak{\groupedcommand{\dontleavehmode\hbox{#1}}}
+
+% \ReadAs{shown}{spoken}: Disambiguate Japanese pronunciation of particles or symbols
+% \ReadAs[main]{shown}{spoken}: hint is in the main language; shown is not tagged as JPN
+\tolerant\protected\def\ReadAs[#1]#:#2#3{\doifelse{#1}{main}{#2}{\JPN{#2}}}
+
+% \ReadAlso{shown}{hint}: Japanese text, followed by a hint that is only for screen readers
+\define[2]\ReadAlso{\JPN{#1}}
+
+% Text with no auditory meaning that screen readers shouldn't announce (redundant romaji)
+\define[1]\DontRead{#1}
+
+% Zero-pronoun
+\protected\def\NullMorpheme{%
+  \doifelse{\currentlanguage}{ja}
+    {\ReadAs{\emptyset{}}{ゼロ}}
+    {\ReadAs[main]{\emptyset{}}{\CustomLabeltext{nullmorpheme}}}}
+
+% \OmittedWord{N}: Noun in a sentence gloss that was replaced by the zero-pronoun.
+% Must be inside a \quote.
+\define[1]\OmittedWord{(\emptyset{}#1)}
 
 % Workaround for an LMTX bug: attributes.registervalue (attr-ini.lmt) always
 % reuses slot 1 after the per-page cleanup, even if a \ruby carried over to the
@@ -55,6 +73,9 @@ interfaces.implement {
     end,
 }
 \stopluacode
+
+% An inline unbreakable horizontal box
+\define[1]\Nobreak{\groupedcommand{\dontleavehmode\hbox{#1}}}
 
 % さくら appears a lot, so render her name in a special way.
 \define\Sakura{\Nobreak{\JPN{さくら}}}

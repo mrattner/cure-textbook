@@ -70,6 +70,20 @@ The builder relies on these conventions in the sources:
 
 For handling a new kind of block, define a name in `env_Epub.tex`.
 
+### Screen reader a11y annotations
+
+These have special handling in the EPUB builder and tag the text with hidden screen reader
+annotations.
+
+- `\ReadAs`: for correcting screen reader mispronunciations
+  - Use on ambiguous は and へ, and misread kanji that aren't already annotated with `\ruby`.
+  - The corrected pronunciation will show up as 【bracketed】text in EPUB if not using the
+    book's stylesheet, like fallback `<rp>` elements.
+- `\ReadAlso`: for adding a comment in the main language that only a screen reader will see
+  - Use after kanji that are being discussed as ideographs.
+- `\DontRead`: for hiding printed text content from the screen reader
+  - Use for redundant romaji in exercises and examples.
+
 ## Style conventions
 
 - No hard line wrapping in source files (to more closely follow the original
