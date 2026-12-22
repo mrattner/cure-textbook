@@ -73,6 +73,10 @@
 \protected\def\startClosingRemarks{\startclosing}
 \protected\def\stopClosingRemarks{\stopclosing}
 
+% No pages, so no need for a box
+\let\starthanging\SplitStartHanging
+\let\stophanging\SplitStopHanging
+
 % Columns and boxes change the order of the content. The paragraph option makes
 % the tags of nested lists unbalanced, which loses all the text that follows.
 \let\PrintStartItemize\startitemize

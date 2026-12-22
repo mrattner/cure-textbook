@@ -6,6 +6,28 @@
 % (can't be a highlight because \definehighlight removes italic correction)
 \define[1]\Ital{{\em#1}}
 
+% Spacing between Japanese characters, relative to the font size. By default they
+% stretch by 0.5, more than the spaces between English words, so short Japanese
+% words come apart in justified lines. A little stretch remains for lines that are
+% all Japanese. NB: List all values, because the missing ones aren't inherited.
+\startluacode
+scripts.installdataset {
+    method  = "nihongo",
+    name    = "inline",
+    dataset = {
+        inter_char_stretch_factor         = 0.10,
+        inter_char_half_stretch_factor    = 0.10,
+        inter_char_quarter_stretch_factor = 0.10,
+        -- Same as the default
+        inter_char_shrink_factor          = 0.50,
+        inter_char_half_shrink_factor     = 0.50,
+        inter_char_quarter_shrink_factor  = 0.25,
+        inter_char_hangul_penalty         = 50,
+    },
+}
+\stopluacode
+\setupscript[nihongo][preset=inline]
+
 % Shortcut for temporary language switch inline with main text.
 % Overrideable: Line-breaking and inter-character glue for CJK words
 \def\JPNScript{nihongo}
@@ -79,6 +101,37 @@ interfaces.implement {
 % The end of a lesson, after an hrule
 \protected\def\startClosingRemarks{\startsubsubject[title={\hrule}]}
 \protected\def\stopClosingRemarks{\stopsubsubject}
+
+% Text beside a figure: \starthanging[left]{figure} text \stophanging. As defined by
+% ConTeXt, a page can end beside the figure, which then runs off the page. In a box,
+% the figure and all of its text move to the next page together, with the heading
+% before them. NB: So it can't be longer than a page.
+\newbox\HangingBox
+\let\SplitStartHanging\starthanging
+\let\SplitStopHanging\stophanging
+\protected\def\starthanging{%
+  \endgraf
+  \setbox\HangingBox\vbox\bgroup
+    \SplitStartHanging}
+\protected\def\stophanging{%
+    \SplitStopHanging
+  \egroup
+  % Not after a heading, which ends with this penalty and has its own space
+  \ifnum\lastpenalty<\plustenthousand
+    \vskip\parskip
+  \fi
+  % Sets the first row one \baselineskip below the preceding line. NB: Not a kern, which
+  % would allow a page break between a heading and the box
+  \vskip\dimexpr\baselineskip-\prevdepth-\strutht\relax
+  \nointerlineskip
+  % Place it as a line of text: floats correct the space after a line, but not after a box
+  \begingroup
+    \parskip\zeropoint
+    \leftskip\zeropoint
+    \rightskip\zeropoint
+    \noindent\box\HangingBox
+    \endgraf
+  \endgroup}
 
 % Angle brackets
 \definedelimitedtext[Grapheme]  [left=\utfchar{0x3008}, right=\utfchar{0x3009}]
