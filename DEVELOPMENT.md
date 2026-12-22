@@ -83,6 +83,11 @@ annotations.
   - Use after kanji that are being discussed as ideographs.
 - `\DontRead`: for hiding printed text content from the screen reader
   - Use for redundant romaji in exercises and examples.
+- `\NullMorpheme`: for the empty set ⟨∅⟩ symbol, tagged so screen readers can pronounce it
+- `\OmittedWord`: enhanced `\NullMorpheme`, surrounds its argument in `()` and adds a
+  screen reader comment in the main language to announce it as omitted
+  - Use in the translation of a Japanese sentence to represent what the zero-pronoun is
+    replacing.
 
 ## Style conventions
 
