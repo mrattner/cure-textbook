@@ -26,6 +26,17 @@
 \setupalign[nothyphenated]
 
 %%%%% HEADINGS %%%%%
+% Include sectioning heads' main-language names, so screen readers can announce them
+\definehighlight[headlabel]
+\setuphead[chapter][bodypartlabel=SpokenChapter]
+\setuphead[section][bodypartlabel=SpokenSection]
+\setuphead[subsection][bodypartlabel=SpokenSubsection]
+\appendtoks
+  \setuplabeltext[\currentmainlanguage]
+    [SpokenChapter=\headlabel{\CustomLabeltext{chapter}},
+     SpokenSection=\headlabel{\CustomLabeltext{section}},
+     SpokenSubsection=\headlabel{\CustomLabeltext{subsection}}]%
+\to \everystarttext
 \define[1]\ChapterNumStyle{#1}
 \define[1]\ChapterTitleBesideOrnament{#1}
 \define\PlaceChapterOrnament{}
