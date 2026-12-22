@@ -15,8 +15,8 @@
 \define[1]\ExampleLabel{%
   \dontleavehmode
   \llap{\hbox to \measure{ExampleLabel}{\ss\bf\color[violet]{#1}\hss}}}
-\define\ExampleQ{\ExampleLabel{Q:}}
-\define\ExampleA{\ExampleLabel{A:}}
+\define\ExampleQ{\ExampleLabel{\CustomLabeltext{examplequestion}}}
+\define\ExampleA{\ExampleLabel{\CustomLabeltext{exampleanswer}}}
 
 % semantic marker only; indent comes from \leftskip above
 \define\ExampleContinuation{\dontleavehmode}
