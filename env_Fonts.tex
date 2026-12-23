@@ -4,6 +4,10 @@
 \definefontfamily[main][rm]     [LinguisticsPro]
 \definefallbackfamily[main][ss] [IBMPlexSansJP][preset=range:japanese]
 \definefontfamily[main][ss]     [AtkinsonHyperlegible]
+% Math: a round empty set (\NullMorpheme), the arrows and triangle of the stem tables.
+% Erewhon is the math companion of Utopia, the design of Linguistics Pro.
+\usetypescriptfile[erewhon]
+\definetypeface[main][mm][math][erewhon][default]
 % Single-purpose fonts, outside the main typeface
 \definefontsynonym[ChapterNumber]  [name:IwonaCondHeavyRegular][features=default]
 \definefontsynonym[ChapterLabel]   [name:KpSansBold][features=default]
