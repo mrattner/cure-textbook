@@ -16,9 +16,10 @@ All right. So, let's give you the master chart, which will show you how all of t
 
 \JPN{\quotation{チャートをください！}}
 
-\bgroup
-  \StemsTable{3}{red}
-  \placetable[right,high]{\JPN{う}-row: Ending sounds for the plain dictionary form of verbs.}{
+% The chart's body, in a buffer: in print, the chart and the example list below are
+% one float; the EPUB keeps the chart here and the list in the text
+\def\KanaChartCaption{\JPN{う}-row: Ending sounds for the plain dictionary form of verbs.}
+\startbuffer[KanaChartTable]
    \bTABLE
     \bTR
       \bTD\eTD  \bTD\eTD \bTD \blacktriangledown{} \eTD \bTD\eTD \bTD\eTD
@@ -39,14 +40,25 @@ All right. So, let's give you the master chart, which will show you how all of t
     \eTR\bTR
       \bTD \JPN{ら}\eTD  \bTD \JPN{り}\eTD \bTD \JPN{る}\eTD \bTD \JPN{れ}\eTD  \bTD \JPN{ろ}\eTD
     \eTR
-   \eTABLE}
+   \eTABLE
+\stopbuffer
+\startmode[epub]
+\bgroup
+  \StemsTable{3}{red}
+  \placetable[right,high]{\KanaChartCaption}{\getbuffer[KanaChartTable]}
  \egroup
- 
+\stopmode
+% The chart's first paragraph starts a page, so it shares the page with the chart
+\startnotmode[epub]\page\stopnotmode
+
 Here is the familiar Japanese kana chart, with all the sounds of Japanese. I've turned it on its side, for reasons which will become apparent shortly. All Japanese verbs end with one of the kana in the middle row --- it looks like a column because I've turned it on its side. That is the \JPN{う}-row: \JPN{う}, \JPN{く}, \JPN{す}, \JPN{つ}, \JPN{ぬ}, et cetera. However, there is no verb ending in \JPN{-ゆ}, so we got rid of the \Phoneme{y} and \Phoneme{w} columns to simplify the chart. Actually, there is only one verb that ends in \JPN{-ぬ} --- that's \JPN{\ruby{死}{し}ぬ}, \quote{to die} --- so we could get rid of that too and make it look even simpler, but I'm keeping it in for completeness.
 
 So, every verb ends with one of the kana in the red box. Let's have an example of each of the possible endings:
 
-\startitemize[columns,two]
+% The example list, in a buffer: in print inside the chart's float, in the EPUB in the
+% text (margin=0pt: in the float, the book-wide list margin would only shift the list)
+\startbuffer[ExampleList]
+\startitemize[][margin=0pt]
 \item \JPN{\quotation{\ruby{買}{か}う}} \quote{buy};
 \item \JPN{\quotation{\ruby{聞}{き}く}} \quote{hear};
 \item \JPN{\quotation{\ruby{話}{はな}す}} \quote{speak};
@@ -56,6 +68,25 @@ So, every verb ends with one of the kana in the red box. Let's have an example o
 \item \JPN{\quotation{\ruby{飲}{の}む}} \quote{drink};
 \item \JPN{\quotation{\ruby{取}{と}る}} \quote{take}.
 \stopitemize
+\stopbuffer
+% In print: one float, a combination of the chart and the list, centered on each other,
+% with the caption under the chart only, as wide as the chart (the caption stays the
+% table's; the list is not a float)
+\startnotmode[epub]
+ \bgroup
+  % a \vbox: \StemsTable leaves spaces from its line ends, which an \hbox would keep
+  \setbox\scratchboxone\vbox{\StemsTable{3}{red}\getbuffer[KanaChartTable]}
+  \setupcaption[table][location={bottom,left},width=\wd\scratchboxone,align=flushleft]
+  \startplacetable[location=here,title={\KanaChartCaption}]
+    \setupcombination[distance=3em,location=middle]
+    \startcombination[2*1]
+      {\copy\scratchboxone} {}
+      {\vbox{\hsize12em\getbuffer[ExampleList]}} {}
+    \stopcombination
+  \stopplacetable
+ \egroup
+\stopnotmode
+\startmode[epub]\getbuffer[ExampleList]\stopmode
 
 Now, as you can see, there are four other possible endings that the verbs could have. And in fact each of those endings is used --- and when we use one of the other endings, the verb stops being a verb and becomes what I call a \quotation{sticky stem}; that is, a stem to which we stick something else.
 
