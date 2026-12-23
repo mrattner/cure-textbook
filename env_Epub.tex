@@ -108,6 +108,8 @@
 \let\PrintStartItemize\startitemize
 \tolerant\protected\def\startitemize[#1]#*[#2]{%
   \doifelseinset{n}{#1}{\PrintStartItemize[n]}{\PrintStartItemize}}
+\tolerant\protected\def\startNumberedList[#1]{\startitemgroup[NumberedList]}
+\protected\def\stopNumberedList{\stopitemgroup}
 \tolerant\protected\def\startExercises[#1]{\startitemgroup[Exercises][n]}
 \protected\def\stopExercises{\stopitemgroup}
 \tolerant\protected\def\startVocabulary[#1]{\startitemgroup[VocabularyList]}

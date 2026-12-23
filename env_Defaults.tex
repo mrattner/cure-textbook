@@ -26,9 +26,15 @@
   after={\blank[medium]\noindentation},]
 
 % Unlike 'packed', allow page breaks between items.
-\setupitemize[each] [nowhite,after]
+\setupitemize[each] [nowhite,after] [width=1em,margin=1em]
 \setupitemize[2]
   [symbol=4,]
+
+% Numbered lists need a wider box; text still lands on 2em
+% The options `nowhite,after` must be repeated, because all options are a single key to
+% override from the parent settings.
+\defineitemgroup[NumberedList][itemize]
+\setupitemgroup[NumberedList][each] [n,nowhite,after] [width=1.5em,margin=.5em]
 
 %%%%% TABLE OF CONTENTS %%%%%
 \setupcombinedlist[content]
