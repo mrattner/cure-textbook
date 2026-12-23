@@ -1,8 +1,11 @@
 \startenvironment env_Fonts
 
+% The Japanese ranges lack the white circle (U+25CB) of \Whatev, and the Latin fonts too
 \definefallbackfamily[main][rm] [BIZUDPMincho][preset=range:japanese]
+\definefallbackfamily[main][rm] [BIZUDPMincho][range=0x25CB]
 \definefontfamily[main][rm]     [LinguisticsPro]
 \definefallbackfamily[main][ss] [IBMPlexSansJP][preset=range:japanese]
+\definefallbackfamily[main][ss] [IBMPlexSansJP][range=0x25CB]
 \definefontfamily[main][ss]     [AtkinsonHyperlegible]
 % Math: a round empty set (\NullMorpheme), the arrows and triangle of the stem tables.
 % Erewhon is the math companion of Utopia, the design of Linguistics Pro.

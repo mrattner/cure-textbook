@@ -74,14 +74,14 @@ interfaces.implement {
 }
 \stopluacode
 
-% An inline unbreakable horizontal box
-\define[1]\Nobreak{\groupedcommand{\dontleavehmode\hbox{#1}}}
+% さくら appears a lot, so render her name in a special way
+\define\Sakura{\dontleavehmode\hbox{\JPN{さくら}}}
 
-% さくら appears a lot, so render her name in a special way.
-\define\Sakura{\Nobreak{\JPN{さくら}}}
-
-% Japanese punctuation for a fill-in-the-blank stand-in word.
-\define\Whatev{\Nobreak{\bigcirc{}\bigcirc{}}}
+% Japanese punctuation for a fill-in-the-blank stand-in word
+\protected\def\Whatev{%
+  \doifelse{\currentlanguage}{ja}
+    {\ReadAs{○○}{まるまる}}
+    {\ReadAs[main]{○○}{\CustomLabeltext{placeholder}}}}
 
 % Language example set apart for study: never splits across pages
 \defineframedtext[Specimen]
