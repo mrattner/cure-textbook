@@ -113,10 +113,13 @@ epub TEX_FILEPATH='OrganicJapanese-en/product.tex': _venv (compile TEX_FILEPATH 
 
     # The pinned panflute must support the installed Pandoc
     pandoc --version | "$python" -m epub_builder.pandoc_check
+    # ConTeXt's export can lose text that the PDF of the same run has
+    pdftotext -enc UTF-8 "$out/$job.pdf" - | "$python" -m epub_builder.lost_text pdf "$xml"
     "$python" -m epub_builder.export_html "$xml" > "$out/$job.html"
     # Pandoc finds the `panflute` filter command in the venv
     PATH="$(dirname "$python"):$PATH" pandoc --defaults epub_builder/defaults.yaml \
         --metadata-file "$metadata" "$out/$job.html" --output "$out/$job.epub"
+    "$python" -m epub_builder.lost_text epub "$xml" "$out/$job.epub"
     echo "Checking $out/$job.epub"
     epubcheck --quiet "$out/$job.epub"
     echo "EPUB OK: $out/$job.epub"

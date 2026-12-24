@@ -14,4 +14,6 @@ metadata:
   # see https://scorreia.com/software/panflute/guide.html#running-filters-automatically
   panflute-path: .
   panflute-filters:
-    - epub_builder.passthrough
+    - epub_builder.inline   # highlight classes → emphasis, language, notes, ruby
+    - epub_builder.speech   # printed and spoken forms for screen readers
+    - epub_builder.checks   # language of the product; alt text
