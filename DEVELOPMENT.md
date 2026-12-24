@@ -23,11 +23,13 @@ Repeatable shortcuts are defined as [Just](https://just.systems/) recipes for
 convenience.
 
 - ```just compile <file.tex> [mode]```
-  - Compile the given file in the given build mode (`print` or default)
+  - Compile the given file in the given build mode (`print`, `epub`, or default)
     and place all outputs in `out/` directory. (The file can be one component,
     or the whole book.) Fails only on engine errors.
 - ```just compile-checked <file.tex> [mode] [errors]```
   - Make an extra build pass that fails on additional error categories.
+- ```just epub [file.tex]```
+  - Build and package the EPUB edition as `out/product-epub.epub`.
 - ```just clean```
   - Delete all files in the `out/` directory.
 - ```just nextfigure <image-name>```
@@ -35,6 +37,26 @@ convenience.
     figure number in the `media/` directory.
 - ```just snapshot <page> [region]```
   - Take a snapshot of a page or page region from the rendered PDF.
+
+## EPUB edition
+
+ConTeXt exports the book as XML in `epub` mode. `env_Epub.tex` replaces macros that only
+make sense in print, and tags what the export would otherwise lose.
+
+Metadata including title, author, cover, and language are in `epub.yaml`, next to the
+product file. Its `lang` must match the `\mainlanguage` in the product's `env_Config.tex`.
+
+The builder relies on these conventions in the sources:
+
+- Write footnotes in place with `\footnote{...}`, not `\note` + `\footnotetext`.
+- All rows in a `TABLE` must have the same number of cells, including empty ones.
+- `\ruby` annotations must have either no `|`, or one part for each character; sectioning
+  heads can't use `\ruby` with `|`.
+- Use the custom semantic tags `\Strong` and `\Ital` instead of `\em` or `\bf`; font
+  switches are lost during export.
+- Fake smallcaps (`\Cap` and `\cap`) become actual capital letters in the export.
+
+For handling a new kind of block, define a name in `env_Epub.tex`.
 
 ## Style conventions
 
@@ -63,9 +85,9 @@ convenience.
 
 | Type       | Used for | Markup example |
 |------------|----------|----------------|
-| *Italic* | Object references; foreign words (non-Japanese); titles of works | `The subject is {\em Sakura}` |
+| *Italic* | Object references; foreign words (non-Japanese); titles of works | `The subject is \Ital{Sakura}` |
 | <small>SMALL CAPS</small> | Initialisms and acronyms; first usage of glossary terms | `\cap{CE}`<br />`\Cap{subject}` |
-| **Boldface** | Emphasis | `Use {\bf sparingly} in examples` |
+| **Boldface** | Emphasis | `Use \Strong{sparingly} in examples` |
 | Ellipsis ⟨&hellip;⟩ | Continuation | `To be continued\ldots{}` |
 | 'Single quotes' | Translations and glosses | `\quote{walk}` |
 | <q>Double quotes</q> | Scare quotes; direct quotations in English | `\quotation{eihongo}` |
