@@ -1,0 +1,41 @@
+# EPUB metadata: see https://pandoc.org/MANUAL.html#epub-metadata
+# Paths are relative to the project root
+title:
+  - type: main
+    text: "Organic Japanese"
+  - type: subtitle
+    text: "Learn Japanese from scratch, the logical way"
+creator:
+  - role: author
+    text: "Cure Dolly"
+# Roles are MARC relators: see https://loc.gov/marc/relators/relaterm.html
+contributor:
+  - role: editor
+    text: "M. Rattner"
+  - role: editor of compilation
+    text: "Kellen"
+  - role: transcriber
+    text: "Nunko"
+  - role: writer of added commentary
+    text: "Mordraug"
+lang: en
+# see https://www.editeur.org/151/thema/ for category and qualifier codes
+subject:
+  - text: "Language learning: grammar, vocabulary and pronunciation"
+    authority: Thema
+    term: CJBG
+  - text: "Japanese"
+    authority: Thema
+    term: 2GJ
+
+# Identifies this book in e-reader libraries; keep it the same in all editions
+identifier:
+  - text: urn:uuid:c8cee73c-f635-4d3e-aaf4-d1ad4a52cce4
+rights: "Original video lessons © 2017–2021 Cure Dolly. All rights reserved."
+accessibilityFeatures:
+  - readingOrder
+  - structuralNavigation
+  - tableOfContents
+  # NB: Pandoc claims this by default. Add when all figures actually have alt text
+# - alternativeText
+cover-image: media/cover.jpg

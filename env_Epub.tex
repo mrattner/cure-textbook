@@ -1,0 +1,127 @@
+\startenvironment env_Epub
+
+% Settings for exporting the book as XML (context --mode=epub). The PDF of this mode is a
+% by-product.
+% Load last: this replaces print-only macros of the other environments.
+%
+% The exporter reads finished pages and keeps only tagged structure, so anything
+% to be kept is wrapped in one of these:
+%   highlight (\definehighlight) inline, exported as <highlight detail="name">
+%   construct (\definestartstop) block,  exported as <construct detail="name">
+% NB: \startelement with a made-up name is exported without its content.
+\startmode[epub]
+
+\setupbackend[export=yes]
+\setupinteraction[state=start] % needed for exporting links
+
+%%%%% PAGE %%%%%
+% The exporter can lose the space at a line end, and lists or sections can end up
+% in the wrong place at a page end. So the page is large enough for a paragraph
+% on one line and a chapter on one page. TeX can't handle much larger sizes.
+\definepapersize[EpubPage][width=280cm,height=280cm]
+\setuppapersize[EpubPage]
+\setuppagenumbering[alternative=singlesided]
+\setuplayout[location=middle,backspace=1cm,cutspace=1cm,width=middle,height=middle,header=0pt,footer=0pt]
+\setupcaption[table,figure,intermezzo][width=200cm]
+\setupalign[nothyphenated]
+
+%%%%% HEADINGS %%%%%
+\define[1]\ChapterNumStyle{#1}
+\define[1]\ChapterTitleBesideOrnament{#1}
+\define\PlaceChapterOrnament{}
+\startsetups[NonBodyChapterHeadStyle]
+\stopsetups
+\setupheads[textcommand=]
+\setuphead[LessonWorksheet][command=]
+
+%%%%% INLINE %%%%%
+\definehighlight[Ital][style=\em]
+\definehighlight[jpn] [language=ja]
+\define[1]\JPN{\jpn{#1}}
+
+% Base and annotation stay in one piece, with | between annotations of single characters
+\definehighlight[rubygroup]
+\definehighlight[rubybase]
+\definehighlight[rubytext]
+\tolerant\protected\def\ruby[#-]#:#1#2{%
+  \rubygroup{\rubybase{#1}\rubytext{\detokenize{#2}}}}
+
+% Line breaks aren't exported
+\definehighlight[linebreak]
+\protected\def\crlf{\linebreak{/}\space}
+
+% Too narrow to be exported as a space
+\protected\def\,{\space}
+
+%%%%% BLOCKS %%%%%
+% To be used as CSS classes in the XML->HTML export. Structural only; styles are to be
+% applied by the EPUB's stylesheet instead.
+
+\definestartstop[specimen][before=\endgraf,after=\endgraf]
+\definestartstop[worksheetexample][before=\endgraf,after=\endgraf]
+\definestartstop[gloss]  [before=\endgraf,after=\endgraf]
+\definestartstop[aside]  [before=\endgraf,after=\endgraf]
+\definestartstop[closing][before=\endgraf,after=\endgraf]
+\protected\def\startSpecimen{\startspecimen}
+\protected\def\stopSpecimen{\stopspecimen}
+\protected\def\startWorksheetExample{\startworksheetexample}
+\protected\def\stopWorksheetExample{\stopworksheetexample}
+\definehighlight[examplelabel]
+\define[1]\ExampleLabel{\examplelabel{#1}}
+\define[2]\Gloss{\startgloss\JPN{#1}\crlf\quote{#2}\stopgloss}
+\define[1]\Aside{\startaside#1\stopaside}
+\protected\def\startClosingRemarks{\startclosing}
+\protected\def\stopClosingRemarks{\stopclosing}
+
+% Columns and boxes change the order of the content. The paragraph option makes
+% the tags of nested lists unbalanced, which loses all the text that follows.
+\let\PrintStartItemize\startitemize
+\tolerant\protected\def\startitemize[#1]#*[#2]{%
+  \doifelseinset{n}{#1}{\PrintStartItemize[n]}{\PrintStartItemize}}
+\tolerant\protected\def\startExercises[#1]{\startitemgroup[Exercises][n]}
+\protected\def\stopExercises{\stopitemgroup}
+\tolerant\protected\def\startVocabulary[#1]{\startitemgroup[VocabularyList]}
+\protected\def\stopVocabulary{\stopitemgroup}
+\setupitemgroup[VocabularyList][each][command=]
+\definehighlight[vocabgloss]
+\definehighlight[vocabnote]
+\define[3]\VocabEntry{\vocabgloss{#1}\space\JPN{#2}\space#3}
+\define[1]\VocabNote{\unskip\space\vocabnote{#1}}
+
+\setupreferenceformat[GlossaryTerm][style=]
+
+% The reference of a description isn't exported, so add it to the term
+\definehighlight[termname]
+\let\PrintTermEntry\TermEntry
+\tolerant\protected\def\TermEntry[#1]#:#2{%
+  \ifparameter#1\or
+    \PrintTermEntry[#1]{\termname{\detokenize{#1}}#2}%
+  \else
+    \PrintTermEntry{#2}%
+  \fi}
+
+%%%%% NOTES %%%%%
+% Exported where they are written. NB: \note with \footnotetext isn't supported.
+\definehighlight[inlinenote]
+\protected\def\footnote#1{\inlinenote{#1}}
+\protected\def\startlocalfootnotes{}
+\protected\def\stoplocalfootnotes{}
+\protected\def\placelocalfootnotes{}
+
+% Inline, because a description inside a note breaks the tags of later tables.
+% NB: So an editor's note can have only one paragraph.
+\definehighlight[editorsnote]
+\protected\def\startEditorsNote#1\stopEditorsNote{%
+  \editorsnote{\Strong{\CustomLabeltext{ednote}} \ignorespaces#1\removeunwantedspaces}}
+
+%%%%% TABLES %%%%%
+% The triangle above the highlighted column adds a tag with the color it should have
+\let\PrintStemsTable\StemsTable
+\let\PrintTriangle\blacktriangledown
+\define[2]\StemsTable{%
+  \PrintStemsTable{#1}{#2}%
+  \definehighlight[stemcolumn#2]%
+  \def\blacktriangledown{\highlight[stemcolumn#2]{\PrintTriangle}}}
+
+\stopmode
+\stopenvironment

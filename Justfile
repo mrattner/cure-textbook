@@ -29,6 +29,7 @@ _build TEX_FILEPATH MODE ERRORS:
     # Delete output from previous builds on the same target
     mkdir -p "$out" || exit 1
     rm -f "$out/$job".* "$out/$job-error.log"
+    rm -rf "$out/$job-export"
 
     # Manually name and link the output files, because ConTeXt's --result option
     # doesn't apply to failed builds
@@ -66,9 +67,14 @@ _build TEX_FILEPATH MODE ERRORS:
     rm -f "$out/$job.tex"
     exit "$compiled_status"
 
+# TEX_FILEPATH: product file, in the same directory as its epub.yaml
+[doc('Build the EPUB edition')]
+epub TEX_FILEPATH: (compile TEX_FILEPATH 'epub')
+
 # Remove all files in the output dir
 clean:
     rm -f {{justfile_directory()}}/{{out_dir}}/*.*
+    rm -rf {{justfile_directory()}}/{{out_dir}}/*-export
 
 # Convert the referenced image to PNG and save as next figure no.
 nextfigure IMAGE_NAME:

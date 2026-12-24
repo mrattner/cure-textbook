@@ -3,6 +3,8 @@
 
 \startproduct OrganicJapanese-en
 
+% The EPUB has its own navigation
+\startnotmode[epub]
 \startfrontmatter
   \starttitle[title={Table of Contents}]
     \placecontent[criterium=all]
@@ -11,6 +13,7 @@
     \page[yes]
   \stoptitle
 \stopfrontmatter
+\stopnotmode
 
 \startbodymatter
   \component Lesson01
