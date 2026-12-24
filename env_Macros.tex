@@ -76,6 +76,10 @@ interfaces.implement {
    headcolor=base01,
    color=base00,]
 
+% The end of a lesson, after an hrule
+\protected\def\startClosingRemarks{\startsubsubject[title={\hrule}]}
+\protected\def\stopClosingRemarks{\stopsubsubject}
+
 % Angle brackets
 \definedelimitedtext[Grapheme]  [left=\utfchar{0x3008}, right=\utfchar{0x3009}]
 % Slashes
