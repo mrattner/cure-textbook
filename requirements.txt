@@ -1,0 +1,8 @@
+# Python packages of the EPUB builder, pinned to exact versions (pip freeze form).
+# Install with `just setup`. panflute is the only direct dependency; click and
+# PyYAML come with it. panflute must match the installed Pandoc: when you change
+# its pin, update SUPPORTED in epub_builder/pandoc_check.py from panflute's
+# "Supported pandoc versions" table.
+click==8.5.1
+panflute==3.0.0
+PyYAML==6.0.5

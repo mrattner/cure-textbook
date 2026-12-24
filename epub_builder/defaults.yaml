@@ -1,0 +1,17 @@
+# Pandoc defaults for the EPUB edition: see https://pandoc.org/MANUAL.html#defaults-files
+# Run from the project root, with the venv's bin directory first in PATH (for `panflute`).
+# The product's metadata comes from its epub.yaml, given with --metadata-file.
+from: html
+to: epub3
+split-level: 1
+toc-depth: 2
+html-math-method: mathml
+resource-path: [., media]
+filters:
+  - panflute
+metadata:
+  # Filters are modules of the epub_builder package, run in this order:
+  # see https://scorreia.com/software/panflute/guide.html#running-filters-automatically
+  panflute-path: .
+  panflute-filters:
+    - epub_builder.passthrough

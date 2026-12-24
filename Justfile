@@ -1,6 +1,18 @@
 # Must be a direct child of the project root for reference resolution to work
 out_dir := 'out'
 png_dir := out_dir / 'png'
+# Made by `just setup`; has the packages of requirements.txt
+python := justfile_directory() / '.venv' / 'bin' / 'python'
+
+[doc('Create the Python environment; again after a Python upgrade or a change to requirements.txt')]
+setup:
+    python3 -m venv --clear .venv
+    @# Only prebuilt wheels: an sdist would run its build code during the install
+    {{quote(python)}} -m pip install --quiet --disable-pip-version-check \
+        --only-binary :all: -r requirements.txt
+
+_venv:
+    @[ -x {{quote(python)}} ] || { echo "No Python environment; run 'just setup'" >&2; exit 1; }
 
 # Add the project's fonts to ConTeXt's font database
 fonts:
@@ -84,8 +96,34 @@ _build $TEX_FILEPATH $BUILD_MODE $BUILD_ERRORS:
     rm -f "$out/$job.tex" "$out/$job.status"
     exit "$compiled_status"
 
-[doc('Build the EPUB edition')]
-epub TEX_FILEPATH: (compile TEX_FILEPATH 'epub')
+# TEX_FILEPATH: product file, in the same directory as its epub.yaml
+[doc('Build the EPUB edition and check it')]
+epub TEX_FILEPATH='OrganicJapanese-en/product.tex': _venv (compile TEX_FILEPATH 'epub')
+    #!/usr/bin/env sh
+    set -eu
+    target={{quote(TEX_FILEPATH)}}
+    cd {{quote(invocation_directory())}}
+    metadata="$(cd "$(dirname "$target")" && pwd)/epub.yaml"
+    job="$(basename "${target%.tex}")-epub"
+    # The filters are modules of epub_builder, found from the project root
+    cd {{quote(justfile_directory())}}
+    out={{quote(out_dir)}}
+    xml="$out/$job-export/$job-raw.xml"
+    python={{quote(python)}}
+
+    # The pinned panflute must support the installed Pandoc
+    pandoc --version | "$python" -m epub_builder.pandoc_check
+    "$python" -m epub_builder.export_html "$xml" > "$out/$job.html"
+    # Pandoc finds the `panflute` filter command in the venv
+    PATH="$(dirname "$python"):$PATH" pandoc --defaults epub_builder/defaults.yaml \
+        --metadata-file "$metadata" "$out/$job.html" --output "$out/$job.epub"
+    echo "Checking $out/$job.epub"
+    epubcheck --quiet "$out/$job.epub"
+    echo "EPUB OK: $out/$job.epub"
+
+# Run the tests of the EPUB builder
+test: _venv
+    {{quote(python)}} -m unittest discover -s epub_builder/tests -t .
 
 # Remove all files in the output dir
 clean:
