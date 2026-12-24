@@ -40,8 +40,12 @@ convenience. Requires a POSIX shell.
 - ```just compile-checked <file.tex> [mode] [errors]```
   - Make an extra build pass that fails on additional error categories. The checks
     and the summary are Python modules in `build_log/`.
-- ```just epub [file.tex]```
+- ```just setup```
+  - Create the Python environment for the EPUB builder.
+- ```just epub <file.tex>```
   - Build and package the EPUB edition as `out/product-epub.epub`.
+- ```just test```
+  - Run the unit tests of the EPUB builder.
 - ```just clean```
   - Delete all files in the `out/` directory.
 - ```just nextfigure <image-name>```
@@ -52,11 +56,24 @@ convenience. Requires a POSIX shell.
 
 ## EPUB edition
 
+Requires Pandoc, Python, `pdftotext` from `poppler`, and [EPUBCheck](https://www.w3.org/publishing/epubcheck/)
+which needs a Java runtime.
+
 ConTeXt exports the book as XML in `epub` mode. `env_Epub.tex` replaces macros that only
 make sense in print, and tags what the export would otherwise lose.
 
+`just epub` runs these stages using the `epub_builder` Python module:
+
+1. `pandoc_check`: stop unless the pinned panflute supports the installed Pandoc
+2. `lost_text pdf`: stop if letters of the PDF from the same run are missing in the export
+3. `export_html`: translate the export (`out/<job>-export/<job>-raw.xml`) to HTML
+4. Pandoc filters the HTML with [panflute](https://scorreia.com/software/panflute/) filters
+5. `lost_text epub`: stop if letters of the export are missing in the EPUB
+6. Validate with EPUBCheck
+
 Metadata including title, author, cover, and language are in `epub.yaml`, next to the
 product file. Its `lang` must match the `\mainlanguage` in the product's `env_Config.tex`.
+Adding a `css:` key can override the shared `epub.css` stylesheet.
 
 The builder relies on these conventions in the sources:
 
@@ -68,7 +85,8 @@ The builder relies on these conventions in the sources:
   switches are lost during export.
 - Fake smallcaps (`\Cap` and `\cap`) become actual capital letters in the export.
 
-For handling a new kind of block, define a name in `env_Epub.tex`.
+For handling a new kind of block, define a name in `env_Epub.tex`, and style its class in
+`epub_builder/epub.css`.
 
 ### Screen reader a11y annotations
 
