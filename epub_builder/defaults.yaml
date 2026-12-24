@@ -7,6 +7,9 @@ split-level: 1
 toc-depth: 2
 html-math-method: mathml
 resource-path: [., media]
+# Replaces Pandoc's default stylesheet
+css:
+  - epub_builder/epub.css
 filters:
   - panflute
 metadata:

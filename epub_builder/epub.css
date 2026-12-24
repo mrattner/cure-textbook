@@ -1,0 +1,63 @@
+/* Minimal styles of the EPUB edition; the reading system's defaults do the rest.
+   The classes are the names of highlights and constructs in env_Epub.tex. */
+
+/* Spoken forms (see speech.py): out of view, but read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Figures and tables */
+img {
+  max-width: 100%;
+  height: auto;
+}
+figure {
+  margin: 1em 0;
+  text-align: center;
+}
+figcaption {
+  margin-top: 0.5em;
+  font-size: 0.9em;
+}
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+td {
+  padding: 0.2em 0.5em;
+}
+
+/* Furigana */
+rt {
+  font-size: 0.5em;
+}
+
+/* Blocks */
+.specimen,
+.worksheetexample,
+.gloss,
+.aside,
+.narrower {
+  margin: 1em 2em;
+}
+.closing {
+  margin-top: 2em;
+}
+.editorsnote {
+  font-size: 0.9em;
+}
+.examplelabel {
+  margin-right: 0.5em;
+  font-weight: bold;
+}
+
+/* References to the glossary, whose ids start with term- (\in[term:…]) */
+a[href*="#term-"] {
+  font-variant: small-caps;
+}
