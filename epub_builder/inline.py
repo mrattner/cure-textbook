@@ -3,6 +3,8 @@ from html import escape
 
 import panflute as pf
 
+from .spans import amended
+
 # The language of the Japanese highlights of env_Epub.tex (\definehighlight[jpn][language=ja])
 LANGUAGES = {'jpn': 'ja', 'spokenja': 'ja'}
 # Shown around an annotation by readers that can't place it above its base
@@ -32,18 +34,13 @@ REPLACEMENTS = {
 }
 
 
-def with_language(span: pf.Span, language: str) -> pf.Span:
-    return pf.Span(*span.content, identifier=span.identifier, classes=span.classes,
-                   attributes={**span.attributes, 'lang': language})
-
-
 def action(elem: pf.Element, doc: pf.Doc) -> pf.Element | None:
     if not isinstance(elem, pf.Span):
         return None
     if replace := next((REPLACEMENTS[c] for c in elem.classes if c in REPLACEMENTS), None):
         return replace(elem)
     if language := next((LANGUAGES[c] for c in elem.classes if c in LANGUAGES), None):
-        return with_language(elem, language)
+        return amended(elem, lang=language)
     return None
 
 

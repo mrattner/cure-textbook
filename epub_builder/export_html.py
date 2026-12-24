@@ -4,7 +4,7 @@ Only the syntax changes: each ConTeXt element becomes its HTML counterpart, and 
 `detail` of a highlight or construct becomes its class. The panflute filters give the
 classes their meaning. The HTML goes to stdout.
 """
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from functools import reduce
 from itertools import groupby
 from xml.etree import ElementTree as ET
@@ -19,6 +19,8 @@ BLOCKS = {'break', 'section', 'float', 'subfloat', 'itemgroup', 'construct', 'de
 # The highlight that is markup, not text: the id of its glossary term
 TERMNAME = 'termname'
 ALIGN = {'flushleft': 'left', 'flushright': 'right', 'middle': 'center'}
+# The <ol> type of ConTeXt's numbered item symbols; the other symbols are bullets
+ORDERED = {'n': '1', 'a': 'a', 'A': 'A', 'r': 'i', 'R': 'I'}
 
 
 def local(tag: str) -> str:
@@ -58,7 +60,11 @@ def is_block(item: Node) -> bool:
 # ---- Inline content
 
 def inline(el: ET.Element) -> list[Node]:
-    return [new for item in content(el) for new in inline_node(item)]
+    return inlines(content(el))
+
+
+def inlines(items: Iterable[Node]) -> list[Node]:
+    return [new for item in items for new in inline_node(item)]
 
 
 def inline_node(item: Node) -> list[Node]:
@@ -102,7 +108,7 @@ def block_nodes(items: Iterable[ET.Element]) -> list[ET.Element]:
 
 
 def paragraph(items: Iterable[Node]) -> list[ET.Element]:
-    nodes = [new for item in items for new in inline_node(item)]
+    nodes = inlines(items)
     has_text = any(isinstance(n, ET.Element) or n.strip() for n in nodes)
     return [element('p', nodes)] if has_text else []
 
@@ -121,7 +127,7 @@ def flow(el: ET.Element) -> list[Node]:
 
 def section(el: ET.Element) -> list[ET.Element]:
     # Flat headings, so that Pandoc splits chapters; ConTeXt counts parts as level 1
-    level = min(int(el.get('level')) - 1, 6)
+    level = max(1, min(int(el.get('level')) - 1, 6))
     ident = safe_id(el.get('explicit') or f'section-{el.get("implicit")}')
     heading = element(f'h{level}', inline(el.find('sectioncaption')), id=ident)
     return [heading, *blocks(el.find('sectioncontent'))]
@@ -135,7 +141,8 @@ def figure(el: ET.Element) -> list[ET.Element]:
 
 def item_list(el: ET.Element) -> list[ET.Element]:
     items = (element('li', flow(item.find('itemcontent'))) for item in el.findall('item'))
-    return [element('ol' if el.get('symbol') == 'n' else 'ul', items)]
+    kind = ORDERED.get(el.get('symbol'))
+    return [element('ul', items) if kind is None else element('ol', items, type=kind)]
 
 
 def description(el: ET.Element) -> list[ET.Element]:
@@ -156,6 +163,10 @@ def table(el: ET.Element) -> list[ET.Element]:
     return [element('table', rows)]
 
 
+def div(class_of: Callable[[ET.Element], str]) -> Callable[[ET.Element], list[ET.Element]]:
+    return lambda el: [element('div', blocks(el), class_=class_of(el))]
+
+
 BLOCK = {
     'break': lambda el: [],
     'division': blocks,
@@ -165,9 +176,9 @@ BLOCK = {
     'itemgroup': item_list,
     'description': description,
     'table': table,
-    'construct': lambda el: [element('div', blocks(el), class_=el.get('detail'))],
-    'combination': lambda el: [element('div', blocks(el), class_='combination')],
-    'narrower': lambda el: [element('div', blocks(el), class_='narrower')],
+    'construct': div(lambda el: el.get('detail')),
+    'combination': div(lambda el: 'combination'),
+    'narrower': div(lambda el: 'narrower'),
 }
 
 

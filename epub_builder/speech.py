@@ -8,17 +8,13 @@ from itertools import groupby
 
 import panflute as pf
 
+from .spans import amended
+
 SR_ONLY = 'sr-only'
 SPOKEN = {'spoken', 'spokenja'}
 ADDED = {'headlabel'}  # said before the number of a heading
 # Spans in which the spoken form replaces everything else
 REPLACING = {'readas', 'omittedword'}
-
-
-def amended(span: pf.Span, classes: list[str], content: list[pf.Inline] | None = None,
-            **attributes: str) -> pf.Span:
-    return pf.Span(*(span.content if content is None else content), identifier=span.identifier,
-                   classes=[*span.classes, *classes], attributes={**span.attributes, **attributes})
 
 
 def is_spoken(elem: pf.Inline) -> bool:
@@ -30,7 +26,7 @@ def printed_hidden(span: pf.Span) -> pf.Span:
     content = [new
                for spoken, items in groupby(span.content, is_spoken)
                for new in (list(items) if spoken else [pf.Span(*items, attributes={'aria-hidden': 'true'})])]
-    return amended(span, [], content)
+    return amended(span, content=content)
 
 
 def action(elem: pf.Element, doc: pf.Doc) -> pf.Element | None:
@@ -38,10 +34,10 @@ def action(elem: pf.Element, doc: pf.Doc) -> pf.Element | None:
         return None
     classes = set(elem.classes)
     if classes & SPOKEN:
-        return amended(elem, [SR_ONLY])
+        return amended(elem, (SR_ONLY,))
     if classes & ADDED:
         # A space, so that the label isn't said as one word with the number
-        return amended(elem, [SR_ONLY], [*elem.content, pf.Space()])
+        return amended(elem, (SR_ONLY,), [*elem.content, pf.Space()])
     if classes & REPLACING:
         return printed_hidden(elem)
     return None

@@ -61,7 +61,10 @@ def main() -> None:
 @click.argument('export', type=click.Path(exists=True, dir_okay=False))
 def pdf(export: str) -> None:
     """Compare the PDF's text on stdin (from pdftotext) with ConTeXt's EXPORT of the same run."""
-    check(letters(sys.stdin.read()), export_letters(export), f'the export {export}')
+    # Without pipefail in sh, a failed pdftotext only shows as empty input
+    if not (expected := letters(sys.stdin.read())):
+        sys.exit('error: no text from the PDF on stdin (did pdftotext fail?)')
+    check(expected, export_letters(export), f'the export {export}')
 
 
 @main.command()

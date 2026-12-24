@@ -55,7 +55,16 @@ class TestExportHtml(unittest.TestCase):
             html('<itemgroup symbol="n"><item><itemtag>1.</itemtag><itemcontent>a</itemcontent></item>'
                  '<item><itemtag>2.</itemtag><itemcontent>b<itemgroup symbol="1"><item>'
                  '<itemcontent>c</itemcontent></item></itemgroup></itemcontent></item></itemgroup>'),
-            '<ol><li>a</li><li><p>b</p><ul><li>c</li></ul></li></ol>')
+            '<ol type="1"><li>a</li><li><p>b</p><ul><li>c</li></ul></li></ol>')
+        self.assertEqual(
+            html('<itemgroup symbol="r"><item><itemcontent>a</itemcontent></item></itemgroup>'),
+            '<ol type="i"><li>a</li></ol>')
+
+    def test_part_is_a_top_heading(self):
+        self.assertEqual(
+            html('<section implicit="1" level="1"><sectioncaption><sectiontitle>Part</sectiontitle>'
+                 '</sectioncaption><sectioncontent/></section>'),
+            '<h1 id="section-1">Part</h1>')
 
     def test_descriptions_make_one_list(self):
         self.assertEqual(

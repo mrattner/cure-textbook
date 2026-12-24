@@ -57,7 +57,7 @@ rt {
   font-weight: bold;
 }
 
-/* References to the glossary, whose ids start with term- (\in[term:…]) */
-a[href*="#term-"] {
+/* References to the glossary (\GlossaryTerm) */
+.glossaryterm {
   font-variant: small-caps;
 }
